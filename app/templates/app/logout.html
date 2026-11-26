@@ -1,24 +1,20 @@
-{% load static %}
-<!doctype html>
-<html class="no-js" lang="en">
+{% extends "app/admin_base.html" %}
 
-<!--   03:20:39 GMT -->
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Favicon -->
+{% block title %}Sign out{% endblock %}
 
-</head>
-
-<body>
-    <form style="text-align: center; margin-top: 100px;" method="POST" action="">
-        {% csrf_token %}
-        <p>{{user.username}}, Are you sure you want to Log Out?</p>
-        <a style="background-color: green;text-decoration: none;padding: 5px;color: black;" href="{{request.META.HTTP_REFERER}}">Go Back</a> &nbsp;&nbsp;&nbsp;
-        <input style="background-color: red;padding: 5px;" type="submit" value="Log Out"/>
-    </form>
-
-</body>
-</html>
+{% block content %}
+<div class="mx-auto max-w-lg">
+    <section class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-9">
+        <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-700">
+            <i class="fa-solid fa-arrow-right-from-bracket text-xl" aria-hidden="true"></i>
+        </span>
+        <h1 class="mt-5 text-2xl font-bold text-slate-950">Sign out of your dashboard?</h1>
+        <p class="mt-2 text-slate-600">You are signed in as {{ request.user.get_username }}.</p>
+        <form method="post" class="mt-7 flex flex-col-reverse justify-center gap-3 sm:flex-row">
+            {% csrf_token %}
+            <a href="{% url 'adminPage' %}" class="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Stay signed in</a>
+            <button type="submit" class="rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700">Sign out</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

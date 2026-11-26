@@ -1,59 +1,39 @@
-{% extends 'main.html' %} {% load static %} {% block content %}
+{% extends "app/admin_base.html" %}
 
-<body data-spy="scroll" data-target=".navbar" data-offset="51">
-    <div class="container-fluid py-5" id="contact">
-        <div class="container">
-            <div style="border-bottom: 2px solid dodgerblue;" class="position-relative d-flex align-items-center justify-content-center">
-                <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">Reviews</h1>
-                <h1 class="position-absolute text-uppercase text-primary">Add</h1>
-            </div>
-            <br>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="contact-form text-center">
-                        <div id="success"></div>
-                        <form method="post" enctype="multipart/form-data" class="text-dark" action="">
-                            {% csrf_token %}
-                            <table id="zero_config" class="table table-striped no-wrap text-dark">
-                                <div class="col-lg-12">
-                                    <div class="form-group">
-                                        <label style="text-align: start; font-size: 25px;" for="image">Name</label>
-                                        {{form.name}}
-                                    </div>
-                                </div>
-                                <div class="col-lg-12">
-                                    <div class="form-group">
-                                        <label style="text-align: start; font-size: 25px;" for="image">Proffesion</label>
-                                        {{form.profession}}
-                                    </div>
-                                </div>
-                                <div class="col-lg-12">
-                                    <div class="form-group">
-                                        <label style="text-align: start; font-size: 25px;" for="image">Image</label>
-                                        {{form.image}}
-                                    </div>
-                                </div>
-                                <div class="col-lg-12">
-                                    <div class="form-group">
-                                        <label style="text-align: start; font-size: 25px;" for="image">Rating</label>
-                                        {{form.rating}}
-                                    </div>
-                                </div>
-                                <div class="col-lg-12">
-                                    <div class="form-group">
-                                        <label style="text-align: start; font-size: 25px;" for="image">Message</label>
-                                        {{form.messange}}
-                                    </div>
-                                </div>
-                                <div class="col-lg-12 text-center">
-                                    <button type="submit" class="btn btn-block btn-dark">Submit</button>
-                                </div>
-                            </table>
-                        </form>
-                    </div>
-                </div>
-            </div>
+{% block title %}{% if form.instance.pk %}Edit review{% else %}Add review{% endif %}{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl">
+    <a href="{% url 'adminPage' %}#reviews" class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-blue-700">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to dashboard
+    </a>
+    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="border-b border-slate-100 px-6 py-6 sm:px-8">
+            <p class="mb-2 text-sm font-semibold text-blue-700">Testimonials</p>
+            <h1 class="text-2xl font-bold text-slate-950">{% if form.instance.pk %}Edit review{% else %}Add a review{% endif %}</h1>
+            <p class="mt-2 text-sm text-slate-500">Manage a client testimonial and choose whether it is visible publicly.</p>
         </div>
-    </div>
-</body>
-{% endblock content %}
+        <form method="post" enctype="multipart/form-data" class="space-y-5 px-6 py-6 sm:px-8">
+            {% csrf_token %}
+            {% for error in form.non_field_errors %}<p class="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{{ error }}</p>{% endfor %}
+            <div class="grid gap-5 sm:grid-cols-2">
+                {% include "app/partials/form_field.html" with field=form.name %}
+                {% include "app/partials/form_field.html" with field=form.profession %}
+                {% include "app/partials/form_field.html" with field=form.image %}
+                {% include "app/partials/form_field.html" with field=form.rating %}
+            </div>
+            {% include "app/partials/form_field.html" with field=form.messange %}
+            <div class="rounded-xl bg-slate-50 p-4">
+                {% include "app/partials/form_field.html" with field=form.is_approved %}
+                <p class="mt-2 pl-7 text-xs text-slate-500">Only approved reviews are displayed on the public portfolio.</p>
+            </div>
+            <div class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+                <a href="{% url 'adminPage' %}#reviews" class="rounded-xl border border-slate-300 px-5 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</a>
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700">
+                    <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> {% if form.instance.pk %}Save changes{% else %}Save review{% endif %}
+                </button>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

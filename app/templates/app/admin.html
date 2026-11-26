@@ -1,231 +1,287 @@
-{% extends 'main.html' %} {% load static %} {% block content %}
-<body data-spy="scroll" data-target=".navbar" data-offset="51">
-    <!-- Contact End -->
-    <div class="container-fluid py-5" id="contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-4">
-                                <h4 style="border-bottom: 2px solid green;" class="card-title">My Images</h4>
-                            </div>
-                            <div style="box-shadow: 0 15px 30px rgba(8, 8, 8, 0.556);" class="table-responsive">
-                                <table id="zero_config" class="table table-striped table-bordered no-wrap">
-                                    <thead class="bg-info">
-                                        <tr class="border-0">
-                                            <th class="border-0 font-14 font-weight-medium text-dark">Image
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Tittle
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Update
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Delete
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody style="color: black;">
-                                        {% for data in image %}
-                                        <tr>
-                                            <td class="border-top-0 px-2 py-4">
-                                                <div class="d-flex no-block align-items-center">
-                                                    <div class="mr-3"><img
-                                                            src="{{data.image.url}}"
-                                                            alt="user" class="rounded-circle" width="45"
-                                                            height="45" />
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td class="border-top-0 px-2 py-4 font-14">{{data.tittle}}</td>
-                                            <td class="border-top-0 px-2 py-4 font-14"><a href="{% url 'updateImage' data.id %}" class="btn btn-outline-primary">Update</a></td>
-                                            <td class="border-top-0 px-2 py-4 font-14"><a href="{% url 'DeleteImage' data.id %}" class="btn btn-outline-danger">Delete</a></td>
-                                        </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
 
-    <div class="container-fluid py-5" id="contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-4">
-                                <h4 style="border-bottom: 2px solid green;" class="card-title">My Project</h4>
-                            </div>
-                            <div style="box-shadow: 0 15px 30px rgba(8, 8, 8, 0.556);" class="table-responsive">
-                                <table id="zero_config" class="table table-striped table-bordered no-wrap">
-                                    <thead class="bg-info">
-                                        <tr class="border-0">
-                                            <th class="border-0 font-14 font-weight-medium text-dark">Image
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Name
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Tittle
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Update
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Delete
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody style="color: black;">
-                                        {% for data in project %}
-                                        <tr>
-                                            <td class="border-top-0 px-2 py-4">
-                                                <div class="d-flex no-block align-items-center">
-                                                    <div class="mr-3"><img
-                                                            src="{{data.image.url}}"
-                                                            alt="user" class="rounded-circle" width="45"
-                                                            height="45" />
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td class="border-top-0 px-2 py-4 font-14">{{data.name}}</td>
-                                            <td class="border-top-0 px-2 py-4 font-14">{{data.tittle}}</td>
-                                            <td class="border-top-0 px-2 py-4 font-14"><a href="{% url 'updateProject' data.id %}" class="btn btn-outline-primary">Update</a></td>
-                                            <td class="border-top-0 px-2 py-4 font-14"><a href="{% url 'DeleteProject' data.id %}" class="btn btn-outline-danger">Delete</a></td>
-                                        </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Portfolio Dashboard | Onesmus Kimanzi Muimi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+    <div class="min-h-screen lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
+        <aside class="border-b border-slate-200 bg-white lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
+            <div class="flex items-center gap-3 px-6 py-5">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white">
+                    OK
+                </div>
+                <div>
+                    <p class="font-bold text-slate-900">Onesmus Kimanzi</p>
+                    <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Portfolio admin</p>
                 </div>
             </div>
-        </div>
-    </div>
-    <div class="container-fluid py-5" id="contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-4">
-                                <h4 style="border-bottom: 2px solid green;" class="card-title">My Blogs</h4>
-                            </div>
-                            <div style="box-shadow: 0 15px 30px rgba(8, 8, 8, 0.556);" class="table-responsive">
-                                <table id="zero_config" class="table table-striped table-bordered no-wrap">
-                                    <thead class="bg-info">
-                                        <tr class="border-0">
-                                            <th class="border-0 font-14 font-weight-medium text-dark">Image
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Tittle
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Date
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Update
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Delete
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody style="color: black;">
-                                        {% for data in blog %}
-                                        <tr>
-                                            <td class="border-top-0 px-2 py-4">
-                                                <div class="d-flex no-block align-items-center">
-                                                    <div class="mr-3"><img
-                                                            src="{{data.image.url}}"
-                                                            alt="user" class="rounded-circle" width="45"
-                                                            height="45" />
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td class="border-top-0 px-2 py-4 font-14">{{data.tittle}}</td>
-                                            <td class="border-top-0 px-2 py-4 font-14">{{data.date}}</td>
-                                            <td class="border-top-0 px-2 py-4 font-14"><a href="{% url 'updateBlog' data.id %}" class="btn btn-outline-primary">Update</a></td>
-                                            <td class="border-top-0 px-2 py-4 font-14"><a href="{% url 'DeleteBlog' data.id %}" class="btn btn-outline-danger">Delete</a></td>
-                                        </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <nav aria-label="Dashboard navigation" class="flex gap-2 overflow-x-auto px-4 pb-4 lg:block lg:space-y-1 lg:px-3">
+                <a href="#overview" class="inline-flex shrink-0 items-center gap-3 rounded-lg bg-blue-50 px-3 py-2.5 text-sm font-semibold text-blue-700 lg:flex">
+                    <i class="fa-solid fa-chart-pie w-4 text-center"></i> Overview
+                </a>
+                <a href="#projects" class="inline-flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 lg:flex">
+                    <i class="fa-solid fa-briefcase w-4 text-center"></i> Projects
+                </a>
+                <a href="#blogs" class="inline-flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 lg:flex">
+                    <i class="fa-solid fa-pen-to-square w-4 text-center"></i> Blog posts
+                </a>
+                <a href="#images" class="inline-flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 lg:flex">
+                    <i class="fa-regular fa-images w-4 text-center"></i> Portfolio images
+                </a>
+                <a href="#reviews" class="inline-flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 lg:flex">
+                    <i class="fa-regular fa-star w-4 text-center"></i> Reviews
+                </a>
+                <a href="#messages" class="inline-flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 lg:flex">
+                    <i class="fa-regular fa-envelope w-4 text-center"></i> Messages
+                </a>
+            </nav>
+            <div class="hidden border-t border-slate-100 p-4 lg:block">
+                <a href="{% url 'lipa_na_mpesa' %}" target="_blank" rel="noopener"
+                    class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+                    <i class="fa-solid fa-arrow-up-right-from-square w-4 text-center"></i> View portfolio
+                </a>
+                <form method="post" action="{% url 'logout' %}" class="mt-1">
+                    {% csrf_token %}
+                    <button type="submit"
+                        class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-600 transition hover:bg-red-50 hover:text-red-700">
+                        <i class="fa-solid fa-arrow-right-from-bracket w-4 text-center"></i> Sign out
+                    </button>
+                </form>
             </div>
-        </div>
-    </div>
-    <div class="container-fluid py-5" id="contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-4">
-                                <h4 style="border-bottom: 2px solid green;" class="card-title">Reviews</h4>
-                            </div>
-                            <div style="box-shadow: 0 15px 30px rgba(8, 8, 8, 0.556);" class="table-responsive">
-                                <table id="zero_config" class="table table-striped table-bordered no-wrap">
-                                    <thead class="bg-info">
-                                        <tr class="border-0">
-                                            <th class="border-0 font-14 font-weight-medium text-dark">Image
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Name
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Profession
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Messange
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Update
-                                            </th>
-                                            <th class="border-0 font-14 font-weight-medium text-dark px-2">
-                                                Delete
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody style="color: black;">
-                                        {% for data in review %}
-                                        <tr>
-                                            <td class="border-top-0 px-2 py-4">
-                                                <div class="d-flex no-block align-items-center">
-                                                    <div class="mr-3"><img
-                                                            src="{{data.image.url}}"
-                                                            alt="user" class="rounded-circle" width="45"
-                                                            height="45" />
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td class="border-top-0 px-2 py-4 font-14">{{data.name}}</td>
-                                            <td class="border-top-0 px-2 py-4 font-14">{{data.profession}}</td>
-                                            <td class="border-top-0 px-2 py-4 font-14">{{data.messange}}</td>
-                                            <td class="border-top-0 px-2 py-4 font-14"><a href="{% url 'updateReview' data.id %}" class="btn btn-outline-primary">Update</a></td>
-                                            <td class="border-top-0 px-2 py-4 font-14"><a href="{% url 'DeleteReview' data.id %}" class="btn btn-outline-danger">Delete</a></td>
-                                        </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
+        </aside>
+
+        <main id="overview" class="min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
+            <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <p class="mb-1 text-sm font-semibold text-blue-700">Portfolio management</p>
+                    <h1 class="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Dashboard overview</h1>
+                    <p class="mt-2 text-sm text-slate-500">Manage the work and content shown on your portfolio.</p>
                 </div>
+                <div class="flex items-center gap-3">
+                    <div class="hidden text-right sm:block">
+                        <p class="text-sm font-semibold text-slate-800">{{ request.user.get_username }}</p>
+                        <p class="text-xs text-slate-500">Administrator</p>
+                    </div>
+                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-700">
+                        {{ request.user.get_username|first|upper }}
+                    </div>
+                    <form method="post" action="{% url 'logout' %}" class="lg:hidden">
+                        {% csrf_token %}
+                        <button type="submit" aria-label="Sign out"
+                            class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-red-50 hover:text-red-700">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        </button>
+                    </form>
+                </div>
+            </header>
+
+            {% if messages %}
+            <div class="mb-6 space-y-2" aria-live="polite">
+                {% for message in messages %}
+                <p class="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800">{{ message }}</p>
+                {% endfor %}
             </div>
-        </div>
+            {% endif %}
+
+            <section aria-label="Content totals" class="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <div class="mb-5 flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-500">Projects</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><i class="fa-solid fa-briefcase"></i></span>
+                    </div>
+                    <p class="text-3xl font-bold text-slate-950">{{ project|length }}</p>
+                    <p class="mt-1 text-xs text-slate-500">Portfolio entries</p>
+                </article>
+                <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <div class="mb-5 flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-500">Blog posts</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-700"><i class="fa-solid fa-pen-to-square"></i></span>
+                    </div>
+                    <p class="text-3xl font-bold text-slate-950">{{ blog|length }}</p>
+                    <p class="mt-1 text-xs text-slate-500">Published and draft posts</p>
+                </article>
+                <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <div class="mb-5 flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-500">Images</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700"><i class="fa-regular fa-images"></i></span>
+                    </div>
+                    <p class="text-3xl font-bold text-slate-950">{{ image|length }}</p>
+                    <p class="mt-1 text-xs text-slate-500">Profile and gallery images</p>
+                </article>
+                <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <div class="mb-5 flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-500">Reviews</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><i class="fa-regular fa-star"></i></span>
+                    </div>
+                    <p class="text-3xl font-bold text-slate-950">{{ review|length }}</p>
+                    <p class="mt-1 text-xs text-slate-500">Testimonials received</p>
+                </article>
+            </section>
+
+            <section aria-labelledby="quick-actions-heading" class="mb-10 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                <div class="mb-5">
+                    <h2 id="quick-actions-heading" class="text-lg font-bold text-slate-900">Quick actions</h2>
+                    <p class="mt-1 text-sm text-slate-500">Add content or review the latest messages.</p>
+                </div>
+                <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                    <a href="{% url 'addProject' %}" class="flex items-center gap-3 rounded-xl border border-slate-200 p-4 transition hover:border-blue-300 hover:bg-blue-50">
+                        <i class="fa-solid fa-plus flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 text-blue-700"></i>
+                        <span><span class="block text-sm font-semibold text-slate-800">Add project</span><span class="text-xs text-slate-500">Showcase new work</span></span>
+                    </a>
+                    <a href="{% url 'addBlog' %}" class="flex items-center gap-3 rounded-xl border border-slate-200 p-4 transition hover:border-violet-300 hover:bg-violet-50">
+                        <i class="fa-solid fa-pen flex h-9 w-9 items-center justify-center rounded-lg bg-violet-100 text-violet-700"></i>
+                        <span><span class="block text-sm font-semibold text-slate-800">Write a post</span><span class="text-xs text-slate-500">Share an update</span></span>
+                    </a>
+                    <a href="{% url 'addImage' %}" class="flex items-center gap-3 rounded-xl border border-slate-200 p-4 transition hover:border-amber-300 hover:bg-amber-50">
+                        <i class="fa-regular fa-image flex h-9 w-9 items-center justify-center rounded-lg bg-amber-100 text-amber-700"></i>
+                        <span><span class="block text-sm font-semibold text-slate-800">Upload image</span><span class="text-xs text-slate-500">Update portfolio photos</span></span>
+                    </a>
+                    <a href="{% url 'contact' %}" class="flex items-center gap-3 rounded-xl border border-slate-200 p-4 transition hover:border-emerald-300 hover:bg-emerald-50">
+                        <i class="fa-regular fa-envelope flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700"></i>
+                        <span><span class="block text-sm font-semibold text-slate-800">View messages</span><span class="text-xs text-slate-500">Respond to inquiries</span></span>
+                    </a>
+                </div>
+            </section>
+
+            <section id="projects" aria-labelledby="projects-heading" class="mb-8 scroll-mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-5 sm:px-6">
+                    <div>
+                        <h2 id="projects-heading" class="text-lg font-bold text-slate-900">Projects</h2>
+                        <p class="mt-1 text-sm text-slate-500">Work displayed in your portfolio.</p>
+                    </div>
+                    <a href="{% url 'addProject' %}" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
+                        <i class="fa-solid fa-plus"></i> Add project
+                    </a>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[620px] text-left text-sm">
+                        <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+                            <tr><th class="px-6 py-3 font-semibold">Project</th><th class="px-6 py-3 font-semibold">Category</th><th class="px-6 py-3 text-right font-semibold">Actions</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            {% for data in project %}
+                            <tr class="hover:bg-slate-50/70">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <img src="{{ data.image.url }}" alt="" class="h-11 w-14 rounded-lg border border-slate-200 object-cover">
+                                        <span class="font-semibold text-slate-800">{{ data.name }}</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4"><span class="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">{{ data.get_tittle_display }}</span></td>
+                                <td class="px-6 py-4">
+                                    <div class="flex justify-end gap-2">
+                                        <a href="{% url 'updateProject' data.id %}" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">Edit</a>
+                                        <a href="{% url 'DeleteProject' data.id %}" class="rounded-lg border border-red-100 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="3" class="px-6 py-12 text-center"><i class="fa-solid fa-briefcase mb-3 text-2xl text-slate-300"></i><p class="font-semibold text-slate-700">No projects yet</p><p class="mt-1 text-sm text-slate-500">Add a project to start building your portfolio showcase.</p></td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="blogs" aria-labelledby="blogs-heading" class="mb-8 scroll-mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-5 sm:px-6">
+                    <div>
+                        <h2 id="blogs-heading" class="text-lg font-bold text-slate-900">Blog posts</h2>
+                        <p class="mt-1 text-sm text-slate-500">Articles and updates on your portfolio.</p>
+                    </div>
+                    <a href="{% url 'addBlog' %}" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
+                        <i class="fa-solid fa-plus"></i> Add post
+                    </a>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[620px] text-left text-sm">
+                        <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+                            <tr><th class="px-6 py-3 font-semibold">Post</th><th class="px-6 py-3 font-semibold">Date</th><th class="px-6 py-3 text-right font-semibold">Actions</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            {% for data in blog %}
+                            <tr class="hover:bg-slate-50/70">
+                                <td class="px-6 py-4"><div class="flex items-center gap-3"><img src="{{ data.image.url }}" alt="" class="h-11 w-14 rounded-lg border border-slate-200 object-cover"><span class="font-semibold text-slate-800">{{ data.tittle }}</span></div></td>
+                                <td class="px-6 py-4 text-slate-600">{{ data.date|date:"M j, Y" }}</td>
+                                <td class="px-6 py-4"><div class="flex justify-end gap-2"><a href="{% url 'updateBlog' data.id %}" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">Edit</a><a href="{% url 'DeleteBlog' data.id %}" class="rounded-lg border border-red-100 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50">Delete</a></div></td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="3" class="px-6 py-12 text-center"><i class="fa-solid fa-pen-to-square mb-3 text-2xl text-slate-300"></i><p class="font-semibold text-slate-700">No blog posts yet</p><p class="mt-1 text-sm text-slate-500">Create a post to share news and updates.</p></td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="images" aria-labelledby="images-heading" class="mb-8 scroll-mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                    <div><h2 id="images-heading" class="text-lg font-bold text-slate-900">Portfolio images</h2><p class="mt-1 text-sm text-slate-500">Manage hero and about-section photography.</p></div>
+                    <a href="{% url 'addImage' %}" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"><i class="fa-solid fa-plus"></i> Add image</a>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    {% for data in image %}
+                    <article class="overflow-hidden rounded-xl border border-slate-200">
+                        <img src="{{ data.image.url }}" alt="{{ data.tittle }}" class="h-44 w-full bg-slate-100 object-cover">
+                        <div class="flex items-center justify-between gap-3 p-4">
+                            <div><p class="font-semibold text-slate-800">{{ data.get_tittle_display }}</p><p class="text-xs text-slate-500">Portfolio image</p></div>
+                            <div class="flex gap-2"><a href="{% url 'updateImage' data.id %}" aria-label="Edit {{ data.tittle }}" class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100"><i class="fa-solid fa-pen"></i></a><a href="{% url 'DeleteImage' data.id %}" aria-label="Delete {{ data.tittle }}" class="flex h-9 w-9 items-center justify-center rounded-lg border border-red-100 text-red-700 hover:bg-red-50"><i class="fa-regular fa-trash-can"></i></a></div>
+                        </div>
+                    </article>
+                    {% empty %}
+                    <div class="rounded-xl border border-dashed border-slate-300 px-5 py-12 text-center sm:col-span-2 xl:col-span-3"><i class="fa-regular fa-images mb-3 text-2xl text-slate-300"></i><p class="font-semibold text-slate-700">No images uploaded</p><p class="mt-1 text-sm text-slate-500">Add profile or portfolio images to personalize your site.</p></div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section id="reviews" aria-labelledby="reviews-heading" class="mb-8 scroll-mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-5 sm:px-6">
+                    <div><h2 id="reviews-heading" class="text-lg font-bold text-slate-900">Reviews</h2><p class="mt-1 text-sm text-slate-500">Review testimonials submitted to your portfolio.</p></div>
+                    <a href="{% url 'addReview' %}" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"><i class="fa-solid fa-plus"></i> Add review</a>
+                </div>
+                <div class="divide-y divide-slate-100">
+                    {% for data in review %}
+                    <article class="flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:px-6">
+                        <img src="{{ data.image.url }}" alt="" class="h-12 w-12 rounded-full border border-slate-200 object-cover">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1"><h3 class="font-semibold text-slate-800">{{ data.name }}</h3><span class="text-sm text-slate-500">{{ data.profession }}</span><span class="rounded-full px-2.5 py-1 text-xs font-semibold {% if data.is_approved %}bg-emerald-50 text-emerald-700{% else %}bg-amber-50 text-amber-700{% endif %}">{% if data.is_approved %}Approved{% else %}Pending{% endif %}</span></div>
+                            <p class="mt-2 text-sm text-slate-600">{{ data.messange|truncatechars:180 }}</p>
+                        </div>
+                        <div class="flex shrink-0 gap-2"><a href="{% url 'updateReview' data.id %}" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">Edit</a><a href="{% url 'DeleteReview' data.id %}" class="rounded-lg border border-red-100 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50">Delete</a></div>
+                    </article>
+                    {% empty %}
+                    <div class="px-6 py-12 text-center"><i class="fa-regular fa-star mb-3 text-2xl text-slate-300"></i><p class="font-semibold text-slate-700">No reviews yet</p><p class="mt-1 text-sm text-slate-500">Reviews will appear here when visitors submit them.</p></div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section id="messages" aria-labelledby="messages-heading" class="mb-8 scroll-mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-5 sm:px-6">
+                    <div><h2 id="messages-heading" class="text-lg font-bold text-slate-900">Contact messages</h2><p class="mt-1 text-sm text-slate-500">Recent messages from the portfolio contact form.</p></div>
+                    <a href="{% url 'contact' %}" class="text-sm font-semibold text-blue-700 hover:text-blue-900">View all messages <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></a>
+                </div>
+                <div class="divide-y divide-slate-100">
+                    {% for data in contact|slice:":5" %}
+                    <article class="px-5 py-5 sm:px-6">
+                        <div class="flex flex-wrap items-start justify-between gap-3"><div><h3 class="font-semibold text-slate-800">{{ data.name }}</h3><a href="mailto:{{ data.email }}" class="mt-1 inline-block text-sm text-blue-700 hover:underline">{{ data.email }}</a></div><a href="mailto:{{ data.email }}?subject=Re%3A%20{{ data.subject|urlencode }}" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"><i class="fa-regular fa-paper-plane mr-1"></i> Reply</a></div>
+                        <p class="mt-3 text-sm font-medium text-slate-700">{{ data.subject }}</p><p class="mt-1 text-sm leading-6 text-slate-500">{{ data.message|truncatechars:240 }}</p>
+                    </article>
+                    {% empty %}
+                    <div class="px-6 py-12 text-center"><i class="fa-regular fa-envelope mb-3 text-2xl text-slate-300"></i><p class="font-semibold text-slate-700">No messages yet</p><p class="mt-1 text-sm text-slate-500">New portfolio inquiries will show up here.</p></div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <footer class="pb-4 text-center text-xs text-slate-400">Portfolio dashboard · Onesmus Kimanzi Muimi</footer>
+        </main>
     </div>
-</div>
 </body>
-{% endblock content %}
+
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{% block title %}Portfolio Admin{% endblock %} | Onesmus Kimanzi Muimi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+    <div class="flex min-h-screen flex-col">
+        <header class="relative border-b border-slate-200 bg-white">
+            <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+                <a href="{% if request.user.is_authenticated %}{% url 'adminPage' %}{% else %}{% url 'lipa_na_mpesa' %}{% endif %}"
+                    class="flex min-w-0 items-center gap-3">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 font-bold text-white">OK</span>
+                    <span class="min-w-0">
+                        <span class="block truncate font-bold text-slate-950">Onesmus Kimanzi Muimi</span>
+                        <span class="block text-xs font-medium uppercase tracking-[.16em] text-slate-500">Portfolio admin</span>
+                    </span>
+                </a>
+                <button id="adminMenuToggle" type="button" aria-controls="adminNavigation" aria-expanded="false"
+                    aria-label="Toggle admin navigation"
+                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 md:hidden">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <nav id="adminNavigation" aria-label="Admin navigation"
+                    class="absolute left-0 right-0 top-[76px] z-40 hidden flex-col gap-1 border-b border-slate-200 bg-white p-4 shadow-lg md:static md:flex md:flex-row md:items-center md:justify-end md:gap-1 md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+                    {% if request.user.is_authenticated %}
+                    <a href="{% url 'adminPage' %}" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700">Dashboard</a>
+                    <a href="{% url 'addProject' %}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Projects</a>
+                    <a href="{% url 'addBlog' %}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Blog</a>
+                    <a href="{% url 'addImage' %}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Images</a>
+                    <a href="{% url 'addReview' %}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Reviews</a>
+                    <a href="{% url 'contact' %}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Messages</a>
+                    <a href="{% url 'lipa_na_mpesa' %}" target="_blank" rel="noopener"
+                        class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">View portfolio</a>
+                    <form method="post" action="{% url 'logout' %}" class="md:ml-2">
+                        {% csrf_token %}
+                        <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700">
+                            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Sign out
+                        </button>
+                    </form>
+                    {% else %}
+                    <a href="{% url 'lipa_na_mpesa' %}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Portfolio</a>
+                    <a href="{% url 'log_in' %}" class="rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-blue-700">Admin sign in</a>
+                    {% endif %}
+                </nav>
+            </div>
+        </header>
+
+        <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+            {% if messages %}
+            <div class="mb-6 space-y-3" aria-live="polite">
+                {% for message in messages %}
+                <div class="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+                    <i class="fa-solid fa-circle-info mt-0.5 text-blue-600" aria-hidden="true"></i>
+                    <p>{{ message }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="border-t border-slate-200 bg-white">
+            <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-center text-xs text-slate-500 sm:px-6 md:flex-row md:items-center md:justify-between md:text-left lg:px-8">
+                <p>Portfolio management · Onesmus Kimanzi Muimi</p>
+                <a href="mailto:kimonesmuske@gmail.com" class="font-medium text-blue-700 hover:text-blue-900">kimonesmuske@gmail.com</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const adminMenuToggle = document.getElementById('adminMenuToggle');
+        const adminNavigation = document.getElementById('adminNavigation');
+        if (adminMenuToggle && adminNavigation) {
+            adminMenuToggle.addEventListener('click', () => {
+                const isOpen = adminMenuToggle.getAttribute('aria-expanded') === 'true';
+                adminMenuToggle.setAttribute('aria-expanded', String(!isOpen));
+                adminNavigation.classList.toggle('hidden', isOpen);
+            });
+        }
+    </script>
+</body>
+
+</html>

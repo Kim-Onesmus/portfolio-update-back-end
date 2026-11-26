@@ -1,64 +1,31 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
+{% extends "app/admin_base.html" %}
 
-<head>
-    <meta charset="utf-8">
-    <title>Onesmus Kimanzi</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Free HTML Templates" name="keywords">
-    <meta content="Free HTML Templates" name="description">
+{% block title %}Confirm deletion{% endblock %}
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet"> 
-
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-
-    <!-- Libraries Stylesheet -->
-    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
-    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
-
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="{% static 'css/style.css' %}" rel="stylesheet">
-    <!-- <link rel="stylesheet" href="{% static 'css/pop.css' %}"> -->
-</head>
-
-<body>
-    {% if blog %}
-    <form style="text-align: center; margin-top: 100px;" method="POST" action="">
-        {% csrf_token %}
-        <p>{{request.user}} Are you sure you want to delete {{blog}}?</p>
-        <a style="background-color: green;padding: 6px;" href="{{request.META.HTTP_REFERER}}">Go Back</a>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        <input style="background-color: red;" type="submit" value="confirm" />
-    </form>
-    {% elif image %}
-    <form style="text-align: center; margin-top: 100px;" method="POST" action="">
-        {% csrf_token %}
-        <p>{{request.user}} Are you sure you want to delete {{image}}?</p>
-        <a style="background-color: green;padding: 6px;" href="{{request.META.HTTP_REFERER}}">Go Back</a>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        <input style="background-color: red;" type="submit" value="confirm" />
-    </form>
-    {% elif review %}
-    <form style="text-align: center; margin-top: 100px;" method="POST" action="">
-        {% csrf_token %}
-        <p>{{request.user}} Are you sure you want to delete {{review}}?</p>
-        <a style="background-color: green;padding: 6px;" href="{{request.META.HTTP_REFERER}}">Go Back</a>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        <input style="background-color: red;" type="submit" value="confirm" />
-    </form>
-    {% elif project %}
-    <form style="text-align: center; margin-top: 100px;" method="POST" action="">
-        {% csrf_token %}
-        <p>{{request.user}} Are you sure you want to delete {{project}}?</p>
-        <a style="background-color: green;padding: 6px;" href="{{request.META.HTTP_REFERER}}">Go Back</a>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        <input style="background-color: red;" type="submit" value="confirm" />
-    </form>
-    {% endif %}
-
-</body>
-</html>
+{% block content %}
+<div class="mx-auto max-w-xl">
+    <section class="overflow-hidden rounded-2xl border border-red-100 bg-white shadow-sm">
+        <div class="flex flex-col items-center px-6 py-8 text-center sm:px-10">
+            <span class="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-600">
+                <i class="fa-regular fa-trash-can text-xl" aria-hidden="true"></i>
+            </span>
+            <h1 class="text-2xl font-bold text-slate-950">Delete this item?</h1>
+            <p class="mt-3 text-slate-600">
+                This will permanently delete
+                <strong>
+                    {% if blog %}{{ blog.tittle }}{% elif image %}{{ image.get_tittle_display }} image{% elif review %}{{ review.name }}’s review{% elif project %}{{ project.name }}{% endif %}
+                </strong>.
+                This action cannot be undone.
+            </p>
+            <p class="mt-2 text-sm text-slate-500">Signed in as {{ request.user.get_username }}</p>
+            <form method="post" class="mt-8 flex w-full flex-col-reverse gap-3 sm:flex-row sm:justify-center">
+                {% csrf_token %}
+                <a href="{% url 'adminPage' %}" class="rounded-xl border border-slate-300 px-5 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</a>
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700">
+                    <i class="fa-regular fa-trash-can" aria-hidden="true"></i> Delete permanently
+                </button>
+            </form>
+        </div>
+    </section>
+</div>
+{% endblock %}

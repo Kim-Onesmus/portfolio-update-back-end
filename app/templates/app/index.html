@@ -1,894 +1,1009 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="utf-8">
-    <title>Onesmus Kimanzi Muimi</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Onesmus Kimanzi Muimi, Onesmus Kimanzi, Onesmus , Kimanzi Muimi, Muimi, portfolio, full-stack developer, Python, Django, M-Pesa, IT Support, graphic design" name="keywords">
-    <meta content="Onesmus Kimanzi Muimi is a skilled full-stack developer and IT support professional with expertise in Python, Django, and graphic design. Contact: Kimonesmuske@gmail.com or Call +254792613079" name="description">    
-    <link rel="icon" href="{% static 'img/kim.png' %}" type="image" style="width: auto; height: auto; border-radius: 50%;">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet"> 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
-    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
-    <link href="{% static 'css/style.css' %}" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/pop.css' %}">
+{% block title %}Onesmus Kimanzi Muimi | Portfolio{% endblock %}
+{% block meta_description %}Onesmus Kimanzi Muimi is a full-stack web developer and IT professional with experience in software development, ICT support, and business sales.{% endblock %}
+{% block extra_head %}
+    <meta name="keywords" content="Onesmus Kimanzi Muimi, software developer, Python, Django, ICT support, business sales, portfolio">
+    <link rel="icon" href="{% static 'img/kim.png' %}" type="image/png">
     <style>
-        .blink {
-            animation: blinker 3s step-start infinite;
-          }
-          
-          @keyframes blinker {
-            50% {
-              opacity: 0;
-            }
-          }
-    </style>
-</head>
+        body {
+            font-family: "Times New Roman", Times, serif;
+        }
 
-<body data-spy="scroll" data-target=".navbar" data-offset="51">
-    <!-- Navbar Start -->
-    <nav class="navbar fixed-top shadow-sm navbar-expand-lg bg-light navbar-light py-3 py-lg-0 px-lg-5">
-        <a href="{% url 'lipa_na_mpesa' %}" class="navbar-brand ml-lg-3">
-            <h1 class="m-0 display-5"><span style="color: #056cb2;">Onesmus</span> Kimanzi</h1>
-        </a>
-        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button> 
-        <div class="collapse navbar-collapse px-lg-3" id="navbarCollapse">
-            <div class="navbar-nav m-auto py-0">
-                <a href="#home" class="nav-item nav-link active">Home</a>
-                <a href="#about" class="nav-item nav-link">About</a>
-                <a href="#qualification" class="nav-item nav-link">Quality</a>
-                <a href="#skill" class="nav-item nav-link">Skill</a>
-                <a href="#service" class="nav-item nav-link">Service</a>
-                <a href="#portfolio" class="nav-item nav-link">Projects</a>
-                <a href="#testimonial" class="nav-item nav-link">Review</a>
-                <a href="#blog" class="nav-item nav-link">Blog</a>
-                <a href="#contact" class="nav-item nav-link" >Contact</a>
+        section {
+            padding-left: 90px;
+            padding-right: 90px;
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        .hero-background {
+            background: linear-gradient(rgba(0, 25, 50, .72), rgba(0, 25, 50, .72));
+        }
+
+        .animate-fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all .8s ease-out;
+        }
+
+        .animate-fade-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card,
+        .work-card,
+        .stat-item {
+            transition: all .3s ease;
+        }
+
+        .service-card:hover,
+        .stat-item:hover {
+            transform: translateY(-8px);
+        }
+
+        .work-card:hover {
+            transform: scale(1.025);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 1rem;
+            right: 1rem;
+            bottom: .35rem;
+            height: 2px;
+            width: 0;
+            background: #036CB9;
+            transition: width .3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: calc(100% - 2rem);
+        }
+    </style>
+{% endblock %}
+{% block body_class %}bg-white text-gray-800{% endblock %}
+{% block content %}
+    {% for message in messages %}
+    <div
+        class="fixed right-5 top-24 z-[80] rounded-lg bg-primary px-5 py-4 text-sm font-semibold text-white shadow-lg">
+        {{ message }}
+        <button type="button" class="ml-4 font-bold" onclick="this.parentElement.remove()">x</button>
+    </div>
+    {% endfor %}
+
+    <nav id="mainNavbar" aria-label="Main navigation"
+        class="fixed inset-x-0 top-0 z-50 border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur-md">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex h-[76px] items-center justify-between gap-5">
+                <a href="#home" class="group flex shrink-0 items-center gap-3" aria-label="Onesmus portfolio homepage">
+                    <img src="{% static 'img/kim.png' %}" alt="Onesmus Kimanzi"
+                        class="h-[54px] w-[54px] rounded-full object-cover transition duration-300 group-hover:scale-105">
+                    <span class="hidden leading-tight sm:block">
+                        <span class="block text-lg font-black text-primary">Onesmus Kimanzi</span>
+                        <span class="block text-xs font-semibold uppercase tracking-[.2em] text-secondary">Personal Portfolio</span>
+                    </span>
+                </a>
+
+                <div class="hidden items-center gap-1 lg:flex">
+                    <a href="#home"
+                        class="nav-link rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-blue-50 hover:text-primary">Home</a>
+                    <a href="#about"
+                        class="nav-link rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-blue-50 hover:text-primary">About</a>
+                    <a href="#quality"
+                        class="nav-link rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-blue-50 hover:text-primary">Quality</a>
+                    <a href="#services"
+                        class="nav-link rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-blue-50 hover:text-primary">Services</a>
+                    <a href="#work"
+                        class="nav-link rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-blue-50 hover:text-primary">Work</a>
+                    <a href="#reviews"
+                        class="nav-link rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-blue-50 hover:text-primary">Reviews</a>
+                    <a href="#contact"
+                        class="nav-link rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-blue-50 hover:text-primary">Contact</a>
+                </div>
+
+                <div class="hidden shrink-0 gap-3 lg:flex">
+                    <button data-modal="modalTwo"
+                        class="rounded-full border-2 border-secondary px-5 py-3 text-sm font-bold text-secondary transition hover:bg-secondary hover:text-white"
+                        type="button">Buy Coffee</button>
+                    <button data-modal="modalOne"
+                        class="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-secondary hover:shadow-lg"
+                        type="button">
+                        Hire Me
+                        <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </button>
+                </div>
+
+                <button id="mobileMenuBtn" type="button"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-800 transition hover:border-primary hover:bg-blue-50 hover:text-primary lg:hidden"
+                    aria-label="Open navigation menu" aria-controls="mobileMenu" aria-expanded="false">
+                    <i id="mobileMenuIcon" class="fas fa-bars text-lg"></i>
+                </button>
+            </div>
+
+            <div id="mobileMenu" class="hidden border-t border-gray-100 py-4 lg:hidden">
+                <div class="flex flex-col gap-1">
+                    <a href="#home" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-semibold text-gray-700"><i
+                            class="fas fa-house mr-3 w-5 text-primary"></i>Home</a>
+                    <a href="#about" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-semibold text-gray-700"><i
+                            class="fas fa-user mr-3 w-5 text-primary"></i>About</a>
+                    <a href="#quality"
+                        class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-semibold text-gray-700"><i
+                            class="fas fa-award mr-3 w-5 text-primary"></i>Quality</a>
+                    <a href="#services"
+                        class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-semibold text-gray-700"><i
+                            class="fas fa-laptop-code mr-3 w-5 text-primary"></i>Services</a>
+                    <a href="#work" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-semibold text-gray-700"><i
+                            class="fas fa-briefcase mr-3 w-5 text-primary"></i>Work</a>
+                    <a href="#contact"
+                        class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-semibold text-gray-700"><i
+                            class="fas fa-envelope mr-3 w-5 text-primary"></i>Contact</a>
+                    <button data-modal="modalOne"
+                        class="mt-3 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-sm font-bold text-white transition hover:bg-secondary"
+                        type="button">
+                        Let's Discuss Your Project
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </button>
+                    <button data-modal="modalTwo"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-secondary px-5 py-3.5 text-sm font-bold text-secondary transition hover:bg-secondary hover:text-white"
+                        type="button">
+                        <i class="fas fa-mug-hot"></i> Buy Me a Coffee
+                    </button>
+                </div>
             </div>
         </div>
     </nav>
 
-
-    <div class="modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                    <div class="embed-responsive embed-responsive-16by9">
-                        <iframe class="embed-responsive-item" src="" id="video"  allowscriptaccess="always" allow="autoplay"></iframe>
-                    </div>
-                </div>
+    <main>
+        <section id="home"
+            class="hero-background relative isolate flex min-h-[650px] items-center justify-center overflow-hidden py-10">
+            {% for data in cached_data.image %}
+            {% if data.title == 'top' %}
+            <img src="{{ data.image_url }}" alt="Onesmus Kimanzi"
+                class="absolute inset-0 -z-20 h-full w-full object-cover">
+            {% endif %}
+            {% endfor %}
+            <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#001932]/80 via-[#001932]/70 to-[#001932]/85">
             </div>
-        </div>
-    </div>
 
-    <div class="container-fluid d-flex align-items-center mb-5 py-5" id="home" style="min-height: 100vh; background-color: #056cb2;">
-        <div class="container">
-            <div id="floating">
-                {% for message in messages %}
-                <div class="alert {{message.tags}} alert-dismissible" role="alert">
-                    <button type="submit" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                    {{message | safe}}
-                </div>
-                {% endfor %}
-            </div>
-            <div class="row align-items-center">
-                <div class="col-lg-5 px-5 pl-lg-0 pb-5 pb-lg-0">
-                    {% for data in cached_data.image %}
-                    <!-- <p>{{ data }}</p> -->
-                    {% if data.title == 'top' %}
-                    <img class="img-fluid w-100 rounded-circle shadow-sm" src="{{data.image_url}}" alt="Onesmus Kimanzi Muimi">
-                    {% endif %}
-                    {% endfor %}
-                </div>
-                <div class="col-lg-7 text-center text-lg-left">
-                    <h3 class="text-white font-weight-normal mb-3">I'm</h3>
-                    <h1 class="display-3 text-uppercase text-primary mb-2" style="-webkit-text-stroke: 2px #ffffff;">Onesmus Kimanzi</h1>
-                    <h1 class="typed-text-output d-inline font-weight-lighter text-white"></h1>
-                    <div class="typed-text d-none">Fullstack web Developer(Backend Heavy), Graphic Designer(Illustrator), Web Design(Figma), IT support</div>
-                    <div class="d-flex align-items-center justify-content-center justify-content-lg-start pt-5">
-                        <!-- <a href="#" class="btn btn-outline-light mr-5">Download my Resume</a> -->
-                        <!-- <button type="button" class="btn-play" data-toggle="modal"
-                            data-src="video.mp4" type="video/mp4" data-target="#videoModal">
-                            <span></span>
-                        </button>
-                        <h5 class="font-weight-normal text-white m-0 ml-4 d-none d-sm-block">Play Video</h5> -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <div class="container-fluid py-5" id="about">
-        <div class="container">
-            <div style="border-bottom: 2px solid #a3075e;" class="position-relative d-flex align-items-center justify-content-center">
-                <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">About</h1>
-                <h1 class="position-absolute text-uppercase" style="color: #056cb2;">About Me</h1>
-            </div>
-            <br>
-            <div class="row align-items-center">
-                <div class="col-lg-5 pb-4 pb-lg-0">
-                    {% for data in cached_data.image %}
-                    {% if data.title == 'about' %}
-                    <img class="img-fluid rounded w-100" src="{{data.image_url}}" alt="Onesmus Kimanzi Muimi">
-                    {% endif %}
-                    {% endfor %}
-                </div>
-                <div class="col-lg-7">
-                    <h3 class="mb-4">Full-Stack Developer | IT Support Specialist | Python & Django Enthusiast</h3>
-                    <p>
-                        As a passionate full-stack web developer with a strong background in IT support, I specialize in creating seamless digital experiences that integrate both front-end and back-end technologies. My journey began with a deep interest in programming and systems management, which has since grown into a diverse skill set including HTML, CSS, JavaScript, Python, and frameworks like Django. Alongside my technical skills, I bring a commitment to solving complex problems, maintaining robust networks, and delivering user-centric solutions. My expertise spans everything from web development to network troubleshooting and system diagnostics, ensuring that I can handle every aspect of a project from start to finish.
-                        <br><br>
-                        I’ve had the privilege to work on impactful projects and contributing to various online platforms. My goal is to stay at the forefront of technological trends, constantly improving my craft to build innovative and scalable solutions for clients and businesses.    
+            <div class="container mx-auto px-4 pt-20">
+                <div class="mx-auto max-w-6xl text-center">
+                    <p class="mb-5 inline-flex rounded-full border border-white/40 px-5 py-2 text-sm font-semibold text-white">
+                        Full-Stack Web Developer | IT Professional | Business Sales Executive
                     </p>
-                    <div class="row mb-3">
-                        <div class="col-sm-6 py-2"><h6><b>Name: </b><span class="">Onesmus Kimanzi Muimi</span></h6></div>
-                        <div class="col-sm-6 py-2"><h6><b>Birthday: </b><span class="text-secondary">30 April 2001</span></h6></div>
-                        <div class="col-sm-6 py-2"><h6><b>Degree: </b><span class="text-secondary">BSc Computer Science</span></h6></div>
-                        <div class="col-sm-6 py-2"><h6><b>Experience: </b><span class="text-secondary">4 Years</span></h6></div>
-                        <div class="col-sm-6 py-2"><h6><b>Phone: </b><span class="text-secondary">+254 792 61379</span></h6></div>
-                        <div class="col-sm-6 py-2"><h6><b>Email: </b><span class="text-secondary">Kimonesmuske@gmail.com</span></h6></div>
-                        <div class="col-sm-6 py-2"><h6><b>Address: </b><span class="text-secondary">Nairobi, Kenya</span></h6></div>
-                        <div class="col-sm-6 py-2"><h6><b>Teaching: </b><span class="text-secondary">Available</span></h6></div>
-                    </div>
-                    <button style="outline: 2px solid #a3075e; color: black" class="button btn mr-4" data-modal="modalOne" >Hire me</button>
-                    <button style="outline: 2px solid #a3075e; color: black" class="button btn mr-4" data-modal="modalTwo" >Buy Me Coffee</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="modalOne" class="modal">
-        <div class="modal-content">
-          <div class="contact-form">
-            <span style="font-size: 50px;" class="close">&times;</span><br>
-            <form action="">
-            <h4 style="text-align: center;width: 100%; background-color:#056cb2;"><u>Hire Me</u></h4>
-            <p>You can reach me through a Call, Email, WhatsApp or Telegram <br>
-                The ICONS will direct you to all these
-            </p>
-                <table id="zero_config" class="table table-striped no-wrap">
-                    <thead>
-                        <tr style="color: black;">
-                            <tr style="color: black;">
-                                <th>Call Me</th>
-                                <td><a style="font-size: 20px;" href="tel:0792613079"><i class="fa fa-phone"></i></a></td>
-                            </tr>
-                            <tr style="color: black;">
-                                <th>Email Me</th>
-                                <td><a style="font-size: 20px;" href="mailto:kimonesmuske@gmail.com"><i class="fa fa-envelope"></i></a></td>
-                            </tr>
-                            <tr style="color: black;">
-                                <th>WhatsApp Me</th>
-                                <td><a style="font-size: 20px;" href="https://wa.link/vctkyy"><i class="fab fa-whatsapp"></i></a></td>
-                            </tr>
-                            <tr style="color: black;">
-                                <th>Telegram</th>
-                                <td><a style="font-size: 20px;" href="https://t.me/Onesmus Kimanzi"><i class="fab fa-telegram"></i></a></td>
-                            </tr>
-                        </tr>
-                    </thead>
-                </table>
-            </form>
-          </div>
-        </div>
-    </div>
-
-    <!-- First Modal (Already existing) -->
-    <div id="modalTwo" class="modal">
-        <div class="modal-content">
-            <div class="contact-form">
-                <span style="font-size: 50px;" class="close">&times;</span><br>
-                <form class="text-dark" id="paymentForm">
-                    {% csrf_token %}
-                    <h4 style="text-align: center; width: 100%; background-color: #056cb2; color: white; padding: 10px;">
-                        Support My Journey - Buy Me Coffee
-                    </h4>
-                    <p style="font-size: 18px; text-align: center; color: #444;">
-                        Every cup you buy means the world to me. <br> Thank you for helping make my dreams a reality!
+                    <h1 class="mb-6 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl animate-fade-up">
+                        I build practical digital solutions with thoughtful, reliable engineering.
+                    </h1>
+                    <p class="mx-auto mb-10 max-w-3xl text-lg leading-relaxed text-white/90 sm:text-xl animate-fade-up">
+                        I am Onesmus Kimanzi Muimi, a Computer Science graduate combining full-stack development,
+                        ICT support, and customer-focused business experience.
                     </p>
-
-                    <div class="col-lg-12">
-                        <div class="form-group">
-                            <label class="text-dark" for="uname">Phone Number (2547....)</label>
-                            <input class="form-control" id="number" type="number" name="number"
-                                placeholder="Enter your phone number" required>
-                        </div>
-                    </div>
-                    <div class="col-lg-12">
-                        <div class="form-group">
-                            <label class="text-dark" for="pwd">Amount</label>
-                            <input class="form-control" id="amount" type="number" name="amount" placeholder="Enter Amount"
-                                required>
-                        </div>
-                    </div>
-                    <div class="col-lg-12 text-center">
-                        <button style="background-color: #056cb2; color: #ffffff;" type="button" id="submitPayment"
-                            class="btn btn-block">Submit</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Waiting Modal -->
-    <div id="waitingModal" class="modal hide" data-backdrop="static" data-keyboard="false" style="display:none;">
-        <div style="padding: 20px;" class="modal-content">
-            <div style="text-align: center;">
-                <i class="fa fa-spinner fa-spin" style="font-size:50px; color: green;"></i><br>
-                <p style="margin-top: 10px;">
-                    📲 STK Push Sent! ✅ Check your 📱 phone to complete the payment. 💳 <br>
-                    And wait while we process your payment <br>
-                    This may take upto 60 seconds
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Success Modal -->
-    <div id="successModal" class="modal hide" data-backdrop="static" data-keyboard="false">
-        <div style="padding: 20px;" class="modal-content">
-            <div style="text-align: center;">
-                <div style="font-size: 50px; color: green;">&#10004;</div>
-                <h5>Payment Successful!</h5>
-                <p id="successMessage">Payment made successfully. Thank you for helping make my dreams a reality.</p>
-                <div class="progress" style="height: 5px;">
-                    <div id="successProgressBar" class="progress-bar" role="progressbar" style="width: 100%; background-color: green"
-                        aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Error Modal -->
-    <div id="errorModal" class="modal hide" data-backdrop="static" data-keyboard="false" style="display:none;">
-        <div style="padding: 20px;" class="modal-content">
-            <div style="text-align: center;">
-                <div style="font-size: 50px; color: red;">&#9888;</div>
-                <h5>Payment Failed</h5>
-                <p id="errorMessage">There was an error processing your payment. Please try again later.</p>
-                <div class="progress" style="height: 5px;">
-                    <div id="errorProgressBar" class="progress-bar" role="progressbar" style="width: 100%; background-color: red;"
-                        aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-
-
-
-    <div class="container-fluid py-5" id="qualification">
-        <div class="container">
-            <div style="border-bottom: 2px solid #a3075e;" class="position-relative d-flex align-items-center justify-content-center">
-                <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">Quality</h1>
-                <h1 class="position-absolute text-uppercase" style="color: #056cb2;">Education & Expericence</h1>
-            </div>
-            <br>
-            <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <h3 class="mb-4">My Education</h3>
-                    <div class="border-left border-primary pt-2 pl-4 ml-2">
-                        <div class="position-relative mb-4">
-                            <i class="far fa-dot-circle position-absolute" style="top: 2px; left: -32px; color:#a3075e"></i>
-                            <h5 class="font-weight-bold mb-1">Bachelor’s Degree in Computer Science (Second Class Upper Division)</h5>
-                            <p class="mb-2"><strong>Rongo University</strong> | <small>2020 - 2024</small></p>
-                            <p>
-                                I graduated with a Bachelor’s degree in Computer Science from Rongo University in December 2024. My studies
-                                provided a comprehensive foundation in software development, computer networks, and database management. I
-                                developed expertise in programming languages such as Python, C, and C++, along with mastery of frameworks like
-                                Django.
-                            </p>
-                            <p>
-                                Throughout my academic journey, I applied theoretical knowledge to practical projects, including my course work 
-                                projects which were E-Commerce platform and Face recognition Attendance system. These projects demonstrated my 
-                                ability to design and
-                                implement solutions that addressed real-world challenges effectively.
-                            </p>
-                            <p>
-                                The skills, adaptability, and problem-solving abilities I gained during my time at Rongo University have
-                                equipped me to excel in the fast-evolving tech industry.
-                            </p>
-                        </div>
-                        <div class="position-relative mb-4">
-                            <i class="far fa-dot-circle position-absolute" style="top: 2px; left: -32px;  color:#a3075e"></i>
-                            <h5 class="font-weight-bold mb-1">Kenya Certificate of Secondary Education (K.C.S.E)</h5>
-                            <p class="mb-2"><strong>Kyatune Boys High School</strong> | <small>2016 - 2019</small></p>
-                            <p>I completed my secondary education at Kyatune Boys High School, where I developed a strong academic background and honed my leadership and teamwork skills. My high school years were instrumental in shaping my passion for technology, as I took on various leadership roles and actively participated in problem-solving activities that encouraged critical thinking. The knowledge and experiences I gained during this period laid a solid foundation for my university studies and career in computer science.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6">
-                    <h3 class="mb-4">My Expericence</h3>
-                    <div class="border-left border-primary pt-2 pl-4 ml-2">
-                        <div class="position-relative mb-4">
-                            <i class="far fa-dot-circle position-absolute" style="top: 2px; left: -32px; color:#a3075e"></i>
-                            <h5 class="font-weight-bold mb-1">ICT Attache</h5>
-                            <p class="mb-2"><strong>Rongo University - ICT Department</strong> | <small>(May 2023 - July 2023)</small></p>
-                            <p>
-                                Provided comprehensive IT support, including diagnosing and resolving hardware, software, and network issues, ensuring system efficiency across the university.
-                            </p>
-                            <p>
-                                Led the installation, configuration, and maintenance of computer hardware and software systems, improving the reliability of the university's ICT infrastructure.
-                            </p>
-                            <p>
-                                Actively participated in the rollout of software updates and patches, ensuring all systems were up-to-date and secure.
-                            </p>
-                        </div>
-                        <div class="position-relative mb-4">
-                            <i class="far fa-dot-circle position-absolute" style="top: 2px; left: -32px; color:#a3075e"></i>
-                            <h5 class="font-weight-bold mb-1">Full-Stack Web Developer</h5>
-                            <p class="mb-2"><strong>My Brand (KimTech)</strong></p>
-                            <p>
-                                As a Full-Stack Web Developer under my brand KimTech, I have successfully developed and deployed several
-                                impactful web applications, including RongoDeals API, Kenya 47 News, and the ShowCase portfolio platform.
-                                Leveraging technologies such as Django, Python, HTML, CSS, and JavaScript, I consistently deliver scalable and
-                                user-friendly solutions.
-                            </p>
-                            <p>
-                                I work closely with clients to gather requirements, design intuitive user interfaces, and implement
-                                comprehensive full-stack solutions that address their specific business needs. My dedication to understanding
-                                client goals ensures tailor-made results that align with their objectives.
-                            </p>
-                            <p>
-                                Utilizing version control tools like GitHub, I ensure efficient collaboration and maintain clean codebases.
-                                Additionally, I deploy projects on reliable cloud platforms like Render, Vercel, Hostinger and PythonAnywhere, prioritizing high
-                                availability and robust performance for all applications.
-                            </p>
-                        </div>
-
+                    <div class="flex flex-col items-center justify-center gap-4 sm:flex-row animate-fade-up">
+                        <a href="#work"
+                            class="rounded-full bg-primary px-8 py-3 font-semibold text-white transition hover:bg-secondary hover:shadow-lg">View
+                            Projects</a>
+                        <button data-modal="modalOne"
+                            class="rounded-full border-2 border-secondary bg-transparent px-8 py-3 font-semibold text-white transition hover:bg-white hover:text-primary"
+                            type="button">Hire Me</button>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <div class="container-fluid py-5" id="skill">
-        <div class="container">
-            <div  style="border-bottom: 2px solid #a3075e" class="position-relative d-flex align-items-center justify-content-center">
-                <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">Skills</h1>
-                <h1 class="position-absolute text-uppercase" style="color: #056cb2;">My Skills</h1>
-            </div>
-            <br>
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <div class="skill mb-4">
-                        <div class="d-flex justify-content-between">
-                            <h6 class="font-weight-bold">Python</h6>
-                            <h6 class="font-weight-bold">90%</h6>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="90" aria-valuemin="0"
-                                aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                    <div class="skill mb-4">
-                        <div class="d-flex justify-content-between">
-                            <h6 class="font-weight-bold">Django</h6>
-                            <h6 class="font-weight-bold">85%</h6>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="85" aria-valuemin="0"
-                                aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                    <div class="skill mb-4">
-                        <div class="d-flex justify-content-between">
-                            <h6 class="font-weight-bold">JavaScript</h6>
-                            <h6 class="font-weight-bold">70%</h6>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-bar bg-secondary" role="progressbar" aria-valuenow="70" aria-valuemin="0"
-                                aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                    <div class="skill mb-4">
-                        <div class="d-flex justify-content-between">
-                            <h6 class="font-weight-bold">HTML</h6>
-                            <h6 class="font-weight-bold">95%</h6>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0"
-                                aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                    <div class="skill mb-4">
-                        <div class="d-flex justify-content-between">
-                            <h6 class="font-weight-bold">CSS</h6>
-                            <h6 class="font-weight-bold">75%</h6>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="75" aria-valuemin="0"
-                                aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-6">
-                    <div class="skill mb-4">
-                        <div class="d-flex justify-content-between">
-                            <h6 class="font-weight-bold">Version Control (Git/GitHub)</h6>
-                            <h6 class="font-weight-bold">90%</h6>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0"
-                                aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                    <div class="skill mb-4">
-                        <div class="d-flex justify-content-between">
-                            <h6 class="font-weight-bold">PostgreSQL/SQLite</h6>
-                            <h6 class="font-weight-bold">80%</h6>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-bar bg-dark" role="progressbar" aria-valuenow="80" aria-valuemin="0"
-                                aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                    <div class="skill mb-4">
-                        <div class="d-flex justify-content-between">
-                            <h6 class="font-weight-bold">Adobe Illustrator</h6>
-                            <h6 class="font-weight-bold">80%</h6>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-bar bg-info" role="progressbar" aria-valuenow="80" aria-valuemin="0"
-                                aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                    <div class="skill mb-4">
-                        <div class="d-flex justify-content-between">
-                            <h6 class="font-weight-bold">Linux/Windows Administration</h6>
-                            <h6 class="font-weight-bold">85%</h6>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-bar bg-secondary" role="progressbar" aria-valuenow="85" aria-valuemin="0"
-                                aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                    <div class="skill mb-4">
-                        <div class="d-flex justify-content-between">
-                            <h6 class="font-weight-bold">Rest API Development</h6>
-                            <h6 class="font-weight-bold">80%</h6>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="80" aria-valuemin="0"
-                                aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="container-fluid pt-5" id="service">
-        <div class="container">
-            <div style="border-bottom: 2px solid #a3075e" class="position-relative d-flex align-items-center justify-content-center">
-                <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">Service</h1>
-                <h1 class="position-absolute text-uppercase" style="color: #056cb2;">My Services</h1>
-            </div>
-            <br>
-            <div class="row pb-3">
-                <div class="col-lg-6 col-md-6 text-center mb-5">
-                    <div class="d-flex align-items-center justify-content-center mb-4">
-                        <i class="fa fa-2x fa-laptop service-icon bg-primary text-white mr-3"></i>
-                        <h4 class="font-weight-bold m-0">IT Support & Network Maintenance</h4>
-                    </div>
-                    <p>With extensive experience in diagnosing and resolving hardware, software, and network issues, I ensure systems run smoothly. I offer services in installation, configuration, and maintenance of computer hardware, software, and networks.</p>
-                </div>
-                <div class="col-lg-6 col-md-6 text-center mb-5">
-                    <div class="d-flex align-items-center justify-content-center mb-4">
-                        <i class="fa fa-2x fa-laptop-code service-icon bg-primary text-white mr-3"></i>
-                        <h4 class="font-weight-bold m-0">Full-Stack Web Development</h4>
-                    </div>
-                    <p>I design and develop responsive websites using the latest technologies, ensuring a seamless experience across devices. From concept to launch, I build robust web applications using HTML, CSS, JavaScript, Python, and Django.</p>
-                </div>
-                <div class="col-lg-6 col-md-6 text-center mb-5">
-                    <div class="d-flex align-items-center justify-content-center mb-4">
-                        <i class="fa fa-2x fa-laptop service-icon bg-primary text-white mr-3"></i>
-                        <h4 class="font-weight-bold m-0">Custom Software Solutions</h4>
-                    </div>
-                    <p>Whether you need a custom web application or a management system, I develop tailored solutions that meet your business needs. I have successfully created management systems.</p>
-                </div>
-                <div class="col-lg-6 col-md-6 text-center mb-5">
-                    <div class="d-flex align-items-center justify-content-center mb-4">
-                        <i class="fa fa-2x fa-laptop-code service-icon bg-primary text-white mr-3"></i>
-                        <h4 class="font-weight-bold m-0">Graphic Design</h4>
-                    </div>
-                    <p>As a skilled graphic designer, I specialize in creating visually appealing designs tailored to your brand’s needs. From crafting unique logos, brochures, and business cards to designing engaging social media content.</p>
-                </div>                
-            </div>
-        </div>
-    </div>
-
-    <div class="container-fluid pt-5 pb-3" id="portfolio">
-        <div class="container">
-            <div class="position-relative d-flex align-items-center justify-content-center">
-                <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">Gallery</h1>
-                <h1 class="position-absolute text-uppercase text-primary">My Projects</h1>
-            </div>
-            <div class="row">
-                <div class="col-12 text-center mb-2">
-                    <ul class="list-inline mb-4" id="portfolio-flters">
-                        <li class="btn btn-sm btn-outline-primary m-1 active"  data-filter="*">All</li>
-                        <li class="btn btn-sm btn-outline-primary m-1 " data-filter=".first">Web Developed</li>
-                        <li class="btn btn-sm btn-outline-primary m-1" data-filter=".second">Graphic Design</li>
-                        <li class="btn btn-sm btn-outline-primary m-1" data-filter=".third">Wed Design</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="row portfolio-container">
-                {% for data in cached_data.project reversed %}
-                {% if data.title == 'development' %}
-                <div class="col-lg-4 col-md-6 mb-4 portfolio-item first">
-                    <div class="position-relative overflow-hidden mb-2">
-                        <img style="width: auto; height: 200px;" class="img-fluid rounded w-100" src="{{data.image_url}}" alt="">
-                        <div class="portfolio-btn bg-white d-flex align-items-center justify-content-center">
-                            <a href="{{data.image_url}}">
-                                <i class="fa fa-globe" style="font-size: 40px;text-align: center;"><br>
-                                    <span style="font-size: 20px;">{{data.name}}</span>
-                                </i>
-                            </a>
-                        </div>
-                    </div>
-                    <p style="color: black;text-align: center;font-size: 18px;">{{data.name}}</p>
-                </div>
-                {% endif %}
-                {% if data.title == 'graphic_design' %}
-                <div class="col-lg-4 col-md-6 mb-4 portfolio-item second">
-                    <div class="position-relative overflow-hidden mb-2">
-                        <img style="width: auto; height: 300px;" class="img-fluid rounded w-100" src="{{data.image_url}}" alt="">
-                        <div class="portfolio-btn bg-white d-flex align-items-center justify-content-center">
-                            <a href="{{data.image_url}}">
-                                <i class="fa fa-globe" style="font-size: 40px;text-align: center;"><br>
-                                    <span style="font-size: 20px;">{{data.name}}</span>
-                                </i>
-                            </a>
-                        </div>
-                    </div>
-                    <p style="color: black;text-align: center;font-size: 18px;">{{data.name}}</p>
-                </div>
-                {% endif %}
-                {% if data.title == 'web_design' %}
-                <div class="col-lg-4 col-md-6 mb-4 portfolio-item third">
-                    <div class="position-relative overflow-hidden mb-2">
-                        <img style="width: auto; height: 150px;" class="img-fluid rounded w-100" src="{{data.image_url}}" alt="">
-                        <div class="portfolio-btn bg-white d-flex align-items-center justify-content-center">
-                            <a href="{{data.image_url}}">
-                                <i class="fa fa-globe" style="font-size: 40px;text-align: center;"><br>
-                                    <span style="font-size: 20px;">{{data.name}}</span>
-                                </i>
-                            </a>
-                        </div>
-                    </div>
-                    <p style="color: black;text-align: center;font-size: 18px;">{{data.name}}</p>
-                </div>
-                {% endif %}
-                {% endfor %}
-            </div>
-        </div>
-    </div>
-    <br>
-    <div class="container-fluid pt-5" id="blog">
-        <div class="container">
-            <div style="border-bottom: 2px solid #a3075e" class="position-relative d-flex align-items-center justify-content-center">
-                <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">Blog</h1>
-                <h1 class="position-absolute text-uppercase" style="color: #056cb2;">Latest Blog</h1>
-            </div>
-            <br>
-            <div class="row">
-                {% for data in cached_data.blog reversed %}
-                <div class="col-lg-4 mb-5">
-                    <div class="position-relative mb-4">
-                        <img style="height: 290px;" class="img-fluid rounded w-100" src="{{data.image_url}}" alt="">
-                        <div class="blog-date">
-                            <!-- <h4 class="font-weight-bold mb-n1"></h4> -->
-                            <small class="text-white font-weight-bold text-uppercase p-4">{{data.date}}</small>
-                        </div>
-                    </div>
-                    <!-- <div class="like">
-                        <i style="font-size: 25px; color: rgb(97, 179, 179);" class="far fa-thumbs-up like-icon"></i>
-                        <span class="like-count">0</span>
-                        <i style="font-size: 25px; color: rgb(182, 109, 41);" class="far fa-thumbs-down dislike-icon"></i>
-                        <span class="dislike-count">0</span>
-                    </div> -->
-                    <h5 style="border-bottom: 2px solid cyan;">{{data.title}}</h5>
-                    <h6>{{data.description}}</h6>
-                    <p data-post-id="{{ data.id }}"></p>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-    </div>
-
-    <div class="container-fluid py-5" id="testimonial">
-        <div class="container">
-            <div style="border-bottom: 2px solid #a3075e;" class="position-relative d-flex align-items-center justify-content-center">
-                <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">Review</h1>
-                <h1 class="position-absolute text-uppercase" style="color: #056cb2;">Clients Say</h1>
-            </div>
-            <br>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="owl-carousel testimonial-carousel">
-                        {% if cached_data.review %}
-                        {% for data in cached_data.review %}
-                        <div class="text-center">
-                            <h5 class="font-weight-bold m-0">{{data.name}}</h5>
-                            <span>{{data.profession}}</span>
-                            <img class="img-fluid rounded-circle mx-auto mb-3" src="{{data.image_url}}" style="width: 80px; height: 80px;">
-                            <p>{{data.message}}</p>
-                            <div class="star-rating">
-                                {% for i in data.star_range %}
-                                <span style="color: orange;" class="fa fa-star checked"></span>
-                                {% endfor %}
-                                {% for i in data.complement_range %}
-                                    <span class="fa fa-star"></span>
-                                {% endfor %}
-                            </div>        
-                        </div>
-                        {% endfor %}
-                        {% else %}
-                        <div class="alert alert-dismissible" role="alert">
-                            <button type="submit" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true"></span>
-                            </button>
-                            <p style="color: red; text-align: center;">No Reviews Available</p>
-                        </div>
+        <section id="about" class="py-20">
+            <div class="container mx-auto px-4">
+                <h2 class="mb-12 text-center text-4xl font-bold animate-fade-up">About Me</h2>
+                <div class="flex flex-col items-center gap-12 md:flex-row animate-fade-up">
+                    <div class="md:w-1/2">
+                        {% for data in cached_data.image %}
+                        {% if data.title == 'about' %}
+                        <img src="{{ data.image_url }}" alt="About Onesmus Kimanzi" class="rounded-lg shadow-lg">
                         {% endif %}
+                        {% endfor %}
                     </div>
-                    <div style="text-align: center; margin-top: 20px;">
-                        <button style="outline: 2px solid #a3075e; color: black" class="button btn" data-modal="reviewModal">
-                            Leave a Review
-                        </button>
+                    <div class="md:w-1/2">
+                        <h3 class="mb-4 text-2xl font-bold text-primary">
+                            Software development, ICT support, and customer-focused solutions
+                        </h3>
+                        <p class="mb-6 text-gray-600">
+                            I am an IT professional and full-stack web developer with a Bachelor of Science in Computer
+                            Science from Rongo University. My experience includes building web applications and
+                            supporting users, systems, and digital products.
+                        </p>
+                        <p class="mb-6 text-gray-600">
+                            I also work directly with customers in business banking, helping identify needs and adopt
+                            useful financial and digital services. I value clear communication, reliable service, and
+                            practical technology that solves real problems.
+                        </p>
+                        <div class="grid gap-3 sm:grid-cols-2">
+                            <p><b>Name:</b> <span class="text-gray-600">Onesmus Kimanzi Muimi</span></p>
+                            <p><b>Degree:</b> <span class="text-gray-600">BSc Computer Science</span></p>
+                            <p><b>Experience:</b> <span class="text-gray-600">ICT and software roles since 2023</span></p>
+                            <p><b>Location:</b> <span class="text-gray-600">Nairobi, Kenya</span></p>
+                            <p><b>Email:</b> <span class="text-gray-600">Kimonesmuske@gmail.com</span></p>
+                            <p><b>Leadership:</b> <span class="text-gray-600">GDSC Python & Django Lead</span></p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-
-    <div id="reviewModal" class="modal">
-        <div class="modal-content">
-          <div class="contact-form">
-            <span style="font-size: 50px;" class="close">&times;</span><br>
-            
-                <div class="contact-form text-center">
-                    <div id="success"></div>
-                    <form method="post" action="{% url 'review' %}" id="contactForm" enctype="multipart/form-data">
-                        <p style="text-align: center; font-size:20px; color: #056cb2;"><b>Leave a Review</b></p>
-                        {% csrf_token %}
-                        <div class="form-row">
-                            <div class="control-group col-sm-6">
-                                <input type="text" class="form-control p-4" id="name" name="name" placeholder="Name"
-                                    required="required" data-validation-required-message="Please enter your name" />
-                                <p class="help-block text-danger"></p>
-                            </div>
-                            <div class="control-group col-sm-6">
-                                <input type="text" class="form-control p-4" id="email" name="profession"
-                                    placeholder="Your Profession" required="required"
-                                    data-validation-required-message="Please enter your email" />
-                                <p class="help-block text-danger"></p>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="control-group col-sm-6">
-                                <input type="file" class="form-control p-4" id="subject" name="image" placeholder="Subject"
-                                    required="required" data-validation-required-message="Please enter a subject" />
-                                <p class="help-block text-danger"></p>
-                            </div>
-                            <div class="control-group col-sm-6">
-                                <input type="number" class="form-control p-4" id="subject" name="rating" placeholder="Rating"
-                                    required="required" data-validation-required-message="Please enter a subject" min="0"
-                                    max="5" />
-                                <p class="help-block text-danger"></p>
-                            </div>
-                        </div>
-                        <div class="control-group">
-                            <textarea class="form-control py-3 px-4" rows="5" id="message" name="message" placeholder="Message"
-                                required="required" data-validation-required-message="Please enter your message"></textarea>
-                            <p class="help-block text-danger"></p>
-                        </div>
-                        <div>
-                            <button class="btn btn-outline-primary" type="submit" id="sendMessageButton">
-                                Submit Review</button>
-                        </div>
-                    </form>
+        <section class="bg-gray-100 py-20">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
+                    <div class="stat-item animate-fade-up">
+                        <i class="fas fa-chart-line mb-4 text-4xl text-secondary"></i>
+                        <h3 class="counter mb-2 text-3xl font-bold" data-target="3">0</h3>
+                        <p class="text-gray-600">Years in ICT & Software</p>
+                    </div>
+                    <div class="stat-item animate-fade-up">
+                        <i class="fas fa-laptop-code mb-4 text-4xl text-secondary"></i>
+                        <h3 class="counter mb-2 text-3xl font-bold" data-target="5">0</h3>
+                        <p class="text-gray-600">Featured CV Projects</p>
+                    </div>
+                    <div class="stat-item animate-fade-up">
+                        <i class="fas fa-credit-card mb-4 text-4xl text-secondary"></i>
+                        <h3 class="counter mb-2 text-3xl font-bold" data-target="5">0</h3>
+                        <p class="text-gray-600">Payment Platforms</p>
+                    </div>
+                    <div class="stat-item animate-fade-up">
+                        <i class="fas fa-award mb-4 text-4xl text-secondary"></i>
+                        <h3 class="counter mb-2 text-3xl font-bold" data-target="2">0</h3>
+                        <p class="text-gray-600">Certifications</p>
+                    </div>
                 </div>
-            </form>
-          </div>
-        </div>
-    </div>
-
-    <!-- Contact Start -->
-    <div class="container-fluid py-5" id="contact">
-        <div class="container">
-            <div style="border-bottom: 2px solid #a3075e;" class="position-relative d-flex align-items-center justify-content-center">
-                <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">Get in Touch</h1>
-                <h1 class="position-absolute text-uppercase" style="color: #056cb2;">Contact me</h1>
             </div>
-            <br>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="contact-form text-center">
-                        <div id="success"></div>
-                        <form method="post" id="contactForm">
-                            <p style="text-align: center; font-size:20px; color: #056cb2;"><b>Contact</b></p>
-                            {% csrf_token %}
-                            <div class="form-row">
-                                <div class="control-group col-sm-6">
-                                    <input type="text" class="form-control p-4" id="name" name="name" placeholder="Your Name"
-                                        required="required" data-validation-required-message="Please enter your name" />
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                                <div class="control-group col-sm-6">
-                                    <input type="email" class="form-control p-4" id="email" name="email" placeholder="Your Email"
-                                        required="required" data-validation-required-message="Please enter your email" />
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                            </div>
-                            <div class="control-group">
-                                <input type="text" class="form-control p-4" id="subject" name="subject" placeholder="Subject"
-                                    required="required" data-validation-required-message="Please enter a subject" />
-                                <p class="help-block text-danger"></p>
-                            </div>
-                            <div class="control-group">
-                                <textarea class="form-control py-3 px-4" rows="5" id="message" name="message" placeholder="Message"
-                                    required="required"
-                                    data-validation-required-message="Please enter your message"></textarea>
-                                <p class="help-block text-danger"></p>
+        </section>
+
+        <section id="quality" class="py-20">
+            <div class="container mx-auto px-4">
+                <h2 class="mb-12 text-center text-4xl font-bold animate-fade-up">Education & Experience</h2>
+                <div class="grid gap-10 md:grid-cols-2">
+                    <div class="animate-fade-up">
+                        <h3 class="mb-6 text-2xl font-bold">My Education</h3>
+                        <div class="space-y-8 border-l-4 border-secondary pl-6">
+                            <div>
+                                <h4 class="text-xl font-bold text-primary">Bachelor's Degree in Computer Science</h4>
+                                <p class="mb-2 text-gray-600"><b>Rongo University</b> | 2020 - 2024</p>
+                                <p class="text-gray-600">
+                                    Graduated with a Bachelor of Science in Computer Science, Second Class Upper
+                                    Division. My studies strengthened my software development, systems, networking, and
+                                    problem-solving foundation.
+                                </p>
                             </div>
                             <div>
-                                <button class="btn btn-outline-primary" type="submit" id="sendMessageButton">Send
-                                    Message</button>
+                                <h4 class="text-xl font-bold text-primary">Leadership & Professional Development</h4>
+                                <p class="mb-2 text-gray-600"><b>GDSC Python & Django Lead</b> | Aug 2023 - May 2024</p>
+                                <p class="text-gray-600">
+                                    Mentored beginners in backend development through the Google Developer Student Club.
+                                    Also participated in the Rongo University 5th Hackathon data-visualization challenge
+                                    using the NHFL Master Health Facility List API.
+                                </p>
                             </div>
-                        </form>
+                        </div>
+                    </div>
+                    <div class="animate-fade-up">
+                        <h3 class="mb-6 text-2xl font-bold">My Experience</h3>
+                        <div class="space-y-8 border-l-4 border-secondary pl-6">
+                            <div>
+                                <h4 class="text-xl font-bold text-primary">Business Sales Executive</h4>
+                                <p class="mb-2 text-gray-600"><b>Co-operative Bank of Kenya</b> | Oct 2025 - Present</p>
+                                <p class="text-gray-600">
+                                    Acquiring and supporting MSME and individual customers; matching customers with
+                                    suitable banking products; encouraging digital banking adoption; and managing
+                                    customer relationships in line with banking and data-protection requirements.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-primary">Programmer</h4>
+                                <p class="mb-2 text-gray-600"><b>ICON Data and Learning Labs</b> | Jan 2025 - Oct 2025</p>
+                                <p class="text-gray-600">
+                                    Built and maintained internal systems, mentored startups in software development,
+                                    facilitated technology workshops, and contributed to digital-transformation work.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-primary">ICT Attaché</h4>
+                                <p class="mb-2 text-gray-600"><b>Rongo University, ICT Department</b> | May 2023 - Jul 2023</p>
+                                <p class="text-gray-600">
+                                    Installed and maintained computer hardware and software, resolved first-level user
+                                    issues, and assisted with network maintenance and system upgrades.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="skills" class="mt-16 grid gap-6 md:grid-cols-2">
+                    <div class="rounded-xl bg-gray-50 p-6 animate-fade-up">
+                        <h3 class="mb-5 text-2xl font-bold">Development & Data</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-primary shadow-sm">Python</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-primary shadow-sm">Django & Django REST Framework</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-primary shadow-sm">JavaScript</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-primary shadow-sm">HTML, CSS & Tailwind CSS</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-primary shadow-sm">C/C++</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-primary shadow-sm">Java (beginner)</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-primary shadow-sm">PostgreSQL & SQLite</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-primary shadow-sm">REST APIs & Postman</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-primary shadow-sm">Git & GitHub</span>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-gray-50 p-6 animate-fade-up">
+                        <h3 class="mb-5 text-2xl font-bold">ICT, Cloud & Business</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-secondary shadow-sm">Technical support & diagnostics</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-secondary shadow-sm">Office 365</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-secondary shadow-sm">Windows & Linux</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-secondary shadow-sm">KCB Buni & M-Pesa</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-secondary shadow-sm">PayPal & PesaPal</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-secondary shadow-sm">Co-op Connect</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-secondary shadow-sm">AWS, Render & Vercel</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-secondary shadow-sm">Hostinger & TrueHost</span>
+                            <span class="rounded-full bg-white px-3 py-2 text-sm font-semibold text-secondary shadow-sm">Customer relations & sales</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 grid gap-6 md:grid-cols-2 animate-fade-up">
+                    <article class="rounded-xl border border-gray-200 p-6">
+                        <h3 class="mb-3 text-xl font-bold text-primary">Certifications</h3>
+                        <ul class="list-inside list-disc space-y-2 text-gray-600">
+                            <li>Scientific Computing with Python — freeCodeCamp</li>
+                            <li>How to Manage Data and AI Responsibly</li>
+                        </ul>
+                    </article>
+                    <article class="rounded-xl border border-gray-200 p-6">
+                        <h3 class="mb-3 text-xl font-bold text-primary">Professional strengths</h3>
+                        <p class="text-gray-600">Problem-solving, communication, teamwork, analytical thinking,
+                            organization, planning, and time management.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="bg-gray-50 py-20">
+            <div class="container mx-auto px-4">
+                <h2 class="mb-12 text-center text-4xl font-bold animate-fade-up">My Services</h2>
+                <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    <div class="service-card rounded-lg bg-white p-6 shadow-lg animate-fade-up">
+                        <i class="fas fa-laptop-code mb-4 text-4xl text-primary"></i>
+                        <h3 class="mb-4 text-xl font-bold">Web Development</h3>
+                        <p class="text-gray-600">Responsive websites and Django web applications built for practical
+                            business use.</p>
+                    </div>
+                    <div class="service-card rounded-lg bg-white p-6 shadow-lg animate-fade-up">
+                        <i class="fas fa-server mb-4 text-4xl text-primary"></i>
+                        <h3 class="mb-4 text-xl font-bold">Backend Systems</h3>
+                        <p class="text-gray-600">Models, dashboards, authentication, admin workflows, storage, and data
+                            driven features.</p>
+                    </div>
+                    <div class="service-card rounded-lg bg-white p-6 shadow-lg animate-fade-up">
+                        <i class="fas fa-credit-card mb-4 text-4xl text-primary"></i>
+                        <h3 class="mb-4 text-xl font-bold">Payment Integrations</h3>
+                        <p class="text-gray-600">M-Pesa and online payment flows with callbacks, status checks, and
+                            transaction records.</p>
+                    </div>
+                    <div class="service-card rounded-lg bg-white p-6 shadow-lg animate-fade-up">
+                        <i class="fas fa-cloud-upload-alt mb-4 text-4xl text-primary"></i>
+                        <h3 class="mb-4 text-xl font-bold">Deployment & Cloud</h3>
+                        <p class="text-gray-600">Hosting, static files, media storage, database setup, and production
+                            configuration.</p>
+                    </div>
+                    <div class="service-card rounded-lg bg-white p-6 shadow-lg animate-fade-up">
+                        <i class="fas fa-database mb-4 text-4xl text-primary"></i>
+                        <h3 class="mb-4 text-xl font-bold">REST APIs & Databases</h3>
+                        <p class="text-gray-600">Django REST Framework APIs, PostgreSQL and SQLite data solutions, and API testing with Postman.</p>
+                    </div>
+                    <div class="service-card rounded-lg bg-white p-6 shadow-lg animate-fade-up">
+                        <i class="fas fa-headset mb-4 text-4xl text-primary"></i>
+                        <h3 class="mb-4 text-xl font-bold">IT Support</h3>
+                        <p class="text-gray-600">Troubleshooting, maintenance, user support, and technical guidance
+                            after launch.</p>
                     </div>
                 </div>
             </div>
+        </section>
+
+        <section class="relative overflow-hidden bg-gray-900 py-20 text-white">
+            <div class="container mx-auto px-4 text-center animate-fade-up">
+                <h2 class="mx-auto mb-6 max-w-4xl text-4xl font-bold md:text-5xl">Have an idea? Let's bring it to
+                    life.</h2>
+                <p class="mx-auto mb-8 max-w-2xl text-xl text-white/80">
+                    Whether you need a professional website, a payment-enabled platform, IT support, or brand visuals,
+                    I can help you move from idea to working solution.
+                </p>
+                <button data-modal="modalOne"
+                    class="rounded-full bg-white px-8 py-4 text-lg font-semibold text-primary transition hover:bg-secondary hover:text-white"
+                    type="button">Start Your Project</button>
+            </div>
+        </section>
+
+        <section id="work" class="relative overflow-hidden bg-white py-20 animate-fade-up">
+            <div class="container mx-auto px-4">
+                <div class="mb-12 text-center">
+                    <h2 class="mb-4 text-4xl font-bold">My Work</h2>
+                    <p class="mx-auto max-w-2xl text-gray-600">
+                        A mix of development, graphic design, and web design projects managed from the portfolio admin.
+                    </p>
+                </div>
+
+                <div class="mb-10 flex flex-wrap justify-center gap-3">
+                    <button class="filter-btn rounded-full bg-primary px-5 py-2 text-sm font-bold text-white"
+                        data-filter="all" type="button">All</button>
+                    <button class="filter-btn rounded-full border border-primary px-5 py-2 text-sm font-bold text-primary"
+                        data-filter="development" type="button">Development</button>
+                    <button class="filter-btn rounded-full border border-primary px-5 py-2 text-sm font-bold text-primary"
+                        data-filter="graphic_design" type="button">Graphic Design</button>
+                    <button class="filter-btn rounded-full border border-primary px-5 py-2 text-sm font-bold text-primary"
+                        data-filter="web_design" type="button">Web Design</button>
+                </div>
+
+                <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    {% for data in cached_data.project reversed %}
+                    <article class="work-card overflow-hidden rounded-lg bg-white shadow-lg" data-category="{{ data.title }}">
+                        <a href="{{ data.image_url }}" target="_blank" rel="noopener">
+                            <img src="{{ data.image_url }}" alt="{{ data.name }}" class="h-64 w-full object-cover">
+                        </a>
+                        <div class="p-6">
+                            <p class="mb-2 text-xs font-bold uppercase tracking-[.18em] text-secondary">{{ data.title }}
+                            </p>
+                            <h3 class="mb-4 text-xl font-bold">{{ data.name }}</h3>
+                            <a href="{{ data.image_url }}" target="_blank" rel="noopener"
+                                class="inline-flex items-center gap-2 font-bold text-primary hover:text-secondary">
+                                Preview <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </article>
+                    {% empty %}
+                    <p class="rounded-lg border border-dashed border-gray-300 p-10 text-center text-gray-500 lg:col-span-3">
+                        No admin-managed projects have been added yet. Selected projects from my CV are featured below.
+                    </p>
+                    {% endfor %}
+                </div>
+
+                <div class="mt-16">
+                    <div class="mb-8 text-center">
+                        <h3 class="mb-3 text-2xl font-bold">Selected Projects</h3>
+                        <p class="mx-auto max-w-2xl text-gray-600">A selection of software and digital projects from my professional experience.</p>
+                    </div>
+                    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        {% for project in featured_projects %}
+                        <article class="work-card rounded-xl border border-gray-200 bg-white p-6 shadow-sm" data-category="{% if project.category == 'Web design' %}web_design{% else %}development{% endif %}">
+                            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-primary">
+                                <i class="fas fa-laptop-code text-xl" aria-hidden="true"></i>
+                            </div>
+                            <p class="mb-2 text-xs font-bold uppercase tracking-[.18em] text-secondary">{{ project.category }}</p>
+                            <h4 class="mb-3 text-lg font-bold">{{ project.name }}</h4>
+                            <p class="text-sm leading-6 text-gray-600">{{ project.description }}</p>
+                        </article>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="bg-gray-100 py-20 animate-fade-up">
+            <div class="container mx-auto px-4">
+                <div class="mb-12 text-center">
+                    <h2 class="mb-4 text-4xl font-bold">Clients Say</h2>
+                    <p class="mx-auto max-w-2xl text-gray-600">Feedback from people I have worked with.</p>
+                </div>
+                <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    {% if cached_data.review %}
+                    {% for data in cached_data.review %}
+                    <article class="rounded-lg bg-white p-6 shadow-lg">
+                        <div class="mb-4 flex items-center gap-4">
+                            <img class="h-16 w-16 rounded-full object-cover" src="{{ data.image_url }}"
+                                alt="{{ data.name }}">
+                            <div>
+                                <h3 class="text-lg font-bold">{{ data.name }}</h3>
+                                <p class="text-sm text-gray-500">{{ data.profession }}</p>
+                            </div>
+                        </div>
+                        <p class="mb-4 text-gray-600">{{ data.message }}</p>
+                        <div class="text-secondary">
+                            {% for i in data.star_range %}<i class="fas fa-star"></i>{% endfor %}
+                            {% for i in data.complement_range %}<i class="far fa-star text-gray-300"></i>{% endfor %}
+                        </div>
+                    </article>
+                    {% endfor %}
+                    {% else %}
+                    <p class="rounded-lg bg-white p-8 text-center text-gray-500 shadow lg:col-span-3">No reviews yet.</p>
+                    {% endif %}
+                </div>
+                <div class="mt-10 text-center">
+                    <button data-modal="reviewModal"
+                        class="rounded-full bg-primary px-8 py-3 font-semibold text-white transition hover:bg-secondary"
+                        type="button">Leave a Review</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog" class="bg-white py-20 animate-fade-up">
+            <div class="container mx-auto px-4">
+                <div class="mb-12 text-center">
+                    <h2 class="mb-4 text-4xl font-bold">Latest Blog</h2>
+                    <p class="mx-auto max-w-2xl text-gray-600">Updates, notes, and project stories.</p>
+                </div>
+                <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    {% for data in cached_data.blog reversed %}
+                    <article class="work-card overflow-hidden rounded-lg bg-white shadow-lg">
+                        <img src="{{ data.image_url }}" alt="{{ data.title }}" class="h-64 w-full object-cover">
+                        <div class="p-6">
+                            <p class="mb-2 text-xs font-bold uppercase tracking-[.18em] text-secondary">{{ data.date }}
+                            </p>
+                            <h3 class="mb-3 text-xl font-bold">{{ data.title }}</h3>
+                            <p class="text-gray-600">{{ data.description }}</p>
+                        </div>
+                    </article>
+                    {% empty %}
+                    <p class="rounded-lg border border-dashed border-gray-300 p-10 text-center text-gray-500 lg:col-span-3">
+                        Blog posts added from the admin dashboard will appear here.
+                    </p>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="relative overflow-hidden bg-gray-50 py-20 animate-fade-up">
+            <div class="container mx-auto px-4">
+                <div class="mb-12 text-center">
+                    <h2 class="mb-4 text-4xl font-bold">Contact Me</h2>
+                    <p class="mx-auto max-w-2xl text-gray-600">
+                        Tell me about your project, support request, or idea. I will get back to you soon.
+                    </p>
+                </div>
+                <div class="grid gap-10 lg:grid-cols-2">
+                    <div class="space-y-6">
+                        <div class="rounded-lg bg-white p-6 shadow-lg">
+                            <i class="fas fa-phone mb-3 text-3xl text-primary"></i>
+                            <h3 class="mb-2 text-xl font-bold">Call</h3>
+                            <a href="tel:+254792613079" class="text-gray-600 hover:text-primary">+254 792 613 079</a>
+                        </div>
+                        <div class="rounded-lg bg-white p-6 shadow-lg">
+                            <i class="fas fa-envelope mb-3 text-3xl text-primary"></i>
+                            <h3 class="mb-2 text-xl font-bold">Email</h3>
+                            <a href="mailto:kimonesmuske@gmail.com"
+                                class="text-gray-600 hover:text-primary">kimonesmuske@gmail.com</a>
+                        </div>
+                        <div class="rounded-lg bg-white p-6 shadow-lg">
+                            <i class="fab fa-whatsapp mb-3 text-3xl text-primary"></i>
+                            <h3 class="mb-2 text-xl font-bold">WhatsApp</h3>
+                            <a href="https://wa.me/+254792613079?text=Hello" target="_blank" rel="noopener"
+                                class="text-gray-600 hover:text-primary">Chat on WhatsApp</a>
+                        </div>
+                    </div>
+
+                    <form method="post" id="contactForm" class="rounded-lg bg-white p-8 shadow-lg">
+                        {% csrf_token %}
+                        <div class="grid gap-5 sm:grid-cols-2">
+                            <input type="text" id="name" name="name" placeholder="Your Name" required
+                                class="form-input rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-primary">
+                            <input type="email" id="email" name="email" placeholder="Your Email" required
+                                class="form-input rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-primary">
+                        </div>
+                        <input type="text" id="subject" name="subject" placeholder="Subject" required
+                            class="form-input mt-5 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-primary">
+                        <textarea id="message" name="message" placeholder="Message" rows="6" required
+                            class="form-input mt-5 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-primary"></textarea>
+                        <button type="submit"
+                            class="mt-6 w-full rounded-full bg-primary px-8 py-3 font-semibold text-white transition hover:bg-secondary">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 py-12 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid gap-10 md:grid-cols-3">
+                <div class="md:col-span-1">
+                    <p class="mb-3 text-sm font-bold uppercase tracking-[.2em] text-blue-300">Let’s connect</p>
+                    <h3 class="mb-4 text-2xl font-bold">Onesmus Kimanzi Muimi</h3>
+                    <p class="mb-5 max-w-sm leading-7 text-gray-300">
+                        IT professional and full-stack web developer focused on useful software, dependable ICT support,
+                        and positive customer experiences. Based in Nairobi, Kenya.
+                    </p>
+                    <a href="mailto:kimonesmuske@gmail.com"
+                        class="inline-flex items-center gap-2 font-semibold text-white transition hover:text-blue-300">
+                        <i class="fas fa-envelope text-blue-300" aria-hidden="true"></i> kimonesmuske@gmail.com
+                    </a>
+                </div>
+                <div>
+                    <h4 class="mb-4 text-lg font-bold">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-300 transition hover:text-white">About me</a></li>
+                        <li><a href="#quality" class="text-gray-300 transition hover:text-white">Experience & education</a></li>
+                        <li><a href="#services" class="text-gray-300 transition hover:text-white">Services</a></li>
+                        <li><a href="#work" class="text-gray-300 transition hover:text-white">Selected projects</a></li>
+                        <li><a href="#contact" class="text-gray-300 transition hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="mb-4 text-lg font-bold">Get in touch</h4>
+                    <div class="space-y-3">
+                        <a href="tel:+254792613079" class="flex items-center gap-3 text-gray-300 transition hover:text-white">
+                            <i class="fas fa-phone w-5 text-center text-blue-300" aria-hidden="true"></i> +254 792 613 079
+                        </a>
+                        <a href="https://www.linkedin.com/in/onesmus-muimi-67192026b/" target="_blank" rel="noopener"
+                            class="flex items-center gap-3 text-gray-300 transition hover:text-white">
+                            <i class="fab fa-linkedin w-5 text-center text-blue-300" aria-hidden="true"></i> LinkedIn
+                        </a>
+                        <a href="https://wa.me/254792613079" target="_blank" rel="noopener"
+                            class="flex items-center gap-3 text-gray-300 transition hover:text-white">
+                            <i class="fab fa-whatsapp w-5 text-center text-blue-300" aria-hidden="true"></i> WhatsApp
+                        </a>
+                    </div>
+                    <a href="mailto:kimonesmuske@gmail.com"
+                        class="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-white transition hover:bg-secondary">
+                        Send me a message <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-10 border-t border-gray-700 pt-6 text-center text-sm text-gray-400">
+                <p>&copy; {% now "Y" %} Onesmus Kimanzi Muimi. Built with care in Nairobi, Kenya.</p>
+            </div>
         </div>
-    </div>
-    <!-- Contact End -->
+    </footer>
 
-    
+    <button id="backToTop"
+        class="fixed bottom-6 right-6 z-40 hidden h-12 w-12 rounded-full bg-primary text-white shadow-lg transition hover:bg-secondary"
+        type="button" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 
-
-    <!-- Footer Start -->
-    <div class="container-fluid bg-dark text-white mt-5 py-5 px-sm-3 px-md-5">
-        <div class="container text-center py-5">
-            <div class="d-flex justify-content-center mb-4">
-                <a class="btn btn-light btn-social mr-2" href="https://twitter.com/Kiim844?t=cS1bUFRU1uywTH3Qxh90cA&s=09"><i class="fab fa-twitter"></i></a>
-                <a class="btn btn-light btn-social mr-2" href="https://wa.me/+254792613079?text=Hello"><i class="fab fa-whatsapp"></i></a>
-                <a class="btn btn-light btn-social mr-2" href="https://www.linkedin.com/in/onesmus-muimi-67192026b/"><i class="fab fa-linkedin-in"></i></a>
-                <a class="btn btn-light btn-social" href="https://instagram.com/kim_onesmuske?igshid=ZDdkNTZiNTM="><i class="fab fa-instagram"></i></a>
+    <form id="portfolioChatCsrfForm" class="hidden">{% csrf_token %}</form>
+    <div id="portfolioChatPanel" aria-label="Ask Onesmus's portfolio assistant"
+        class="fixed bottom-24 right-4 z-[55] hidden h-[min(34rem,calc(100vh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl sm:right-6"
+        data-endpoint="{% url 'portfolio_assistant' %}" aria-hidden="true">
+        <div class="flex items-center justify-between bg-primary px-5 py-4 text-white">
+            <div>
+                <h2 class="font-bold">Ask about Onesmus</h2>
+                <p class="text-xs text-white/80">Portfolio assistant</p>
             </div>
-            <div class="d-flex justify-content-center mb-3">
-                <a class="text-white" href="#terms">Privacy</a>
-                <span class="px-3">|</span>
-                <a class="text-white" href="#terms">Terms</a>
-                <span class="px-3">|</span>
-                <a class="text-white" href="#contact">Help</a>
-                <span class="px-3">|</span>
-                <a class="text-white" href="{%url 'log_in'%}">Admin</a>
-            </div>
-            <p id="terms" class="m-0">&copy; <a class="text-white font-weight-bold" href="#">KimTech</a>. All Rights Reserved. Designed and Developed by <a class="text-white font-weight-bold" href="">KimTech</a>
+            <button id="portfolioChatClose" type="button" aria-label="Close assistant"
+                class="flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-white/20">
+                <i class="fas fa-xmark"></i>
+            </button>
+        </div>
+        <div id="portfolioChatMessages" class="flex-1 space-y-3 overflow-y-auto bg-gray-50 p-4" aria-live="polite">
+            <p class="max-w-[90%] rounded-2xl rounded-tl-sm bg-white p-3 text-sm text-gray-700 shadow-sm">
+                Hello! Ask me about Onesmus's background, skills, projects, experience, or how to get in touch.
             </p>
         </div>
+        <form id="portfolioChatForm" class="border-t border-gray-200 bg-white p-3">
+            <label for="portfolioChatInput" class="sr-only">Your question</label>
+            <div class="flex items-end gap-2">
+                <textarea id="portfolioChatInput" rows="2" maxlength="500" required
+                    placeholder="Ask a question about Onesmus..."
+                    class="max-h-28 min-h-12 flex-1 resize-none rounded-xl border border-gray-300 px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
+                <button id="portfolioChatSend" type="submit" aria-label="Send question"
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white transition hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-60">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <p id="portfolioChatStatus" class="mt-2 min-h-4 text-xs text-gray-500"></p>
+        </form>
+    </div>
+    <button id="portfolioChatToggle" type="button" aria-controls="portfolioChatPanel" aria-expanded="false"
+        class="fixed bottom-6 right-20 z-[55] inline-flex items-center gap-2 rounded-full bg-secondary px-5 py-3 font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary sm:right-24"
+        aria-label="Ask about Onesmus">
+        <i class="fas fa-comment-dots"></i><span>Ask about Onesmus</span>
+    </button>
+
+    <div id="modalOne" class="portfolio-modal fixed inset-0 z-[60] hidden place-items-center bg-black/70 px-4 py-6">
+        <div class="relative max-h-[calc(100vh-3rem)] w-full max-w-lg overflow-y-auto rounded-lg bg-white p-7 text-center shadow-xl">
+            <button class="close absolute right-5 top-5 text-2xl text-gray-500 hover:text-gray-900"
+                type="button">&times;</button>
+            <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-primary">
+                <i class="fas fa-handshake text-3xl"></i>
+            </div>
+            <h3 class="mb-4 text-3xl font-bold text-primary">Hire Me</h3>
+            <p class="mb-6 text-gray-600">You can reach me through call, email, WhatsApp, Telegram, or LinkedIn.</p>
+            <div class="grid gap-3 text-left sm:grid-cols-2">
+                <a class="rounded-lg border border-gray-200 p-4 font-bold hover:border-primary" href="tel:+254792613079"><i
+                        class="fa fa-phone mr-2 text-primary"></i>Call</a>
+                <a class="rounded-lg border border-gray-200 p-4 font-bold hover:border-primary"
+                    href="mailto:kimonesmuske@gmail.com"><i class="fa fa-envelope mr-2 text-primary"></i>Email</a>
+                <a class="rounded-lg border border-gray-200 p-4 font-bold hover:border-primary" href="https://wa.link/vctkyy"
+                    target="_blank" rel="noopener"><i class="fab fa-whatsapp mr-2 text-primary"></i>WhatsApp</a>
+                <a class="rounded-lg border border-gray-200 p-4 font-bold hover:border-primary"
+                    href="https://t.me/OnesmusKimanzi" target="_blank" rel="noopener"><i
+                        class="fab fa-telegram mr-2 text-primary"></i>Telegram</a>
+            </div>
+        </div>
     </div>
 
-    <script>
-        let modalBtns = [...document.querySelectorAll(".button")];
-        modalBtns.forEach(function (btn) {
-          btn.onclick = function () {
-            let modal = btn.getAttribute("data-modal");
-            document.getElementById(modal).style.display = "block";
-          };
-        });
-        let closeBtns = [...document.querySelectorAll(".close")];
-        closeBtns.forEach(function (btn) {
-          btn.onclick = function () {
-            let modal = btn.closest(".modal");
-            modal.style.display = "none";
-          };
-        });
-        window.onclick = function (event) {
-          if (event.target.className === "modal") {
-            event.target.style.display = "none";
-          }
-        };
-    </script>
-    <script>
-        var message_ele = document.getElementById("floating");
-        setTimeout(function() {
-            message_ele.style.display = "none"
-        }, 30000);
-    </script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    <div id="modalTwo" class="portfolio-modal fixed inset-0 z-[60] hidden place-items-center bg-black/70 px-4 py-6">
+        <div class="relative max-h-[calc(100vh-3rem)] w-full max-w-lg overflow-y-auto rounded-lg bg-white p-7 text-center shadow-xl">
+            <button class="close absolute right-5 top-5 text-2xl text-gray-500 hover:text-gray-900"
+                type="button">&times;</button>
+            <form id="paymentForm">
+                {% csrf_token %}
+                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-primary">
+                    <i class="fas fa-mug-hot text-3xl"></i>
+                </div>
+                <h3 class="mb-3 text-3xl font-bold text-primary">Buy Me a Coffee</h3>
+                <p class="mb-6 text-gray-600">
+                    Support my work with M-Pesa. Enter your Safaricom number and an amount in KES, then approve the STK prompt on your phone.
+                </p>
+                <label for="number" class="mb-2 block text-left text-sm font-semibold text-gray-700">M-Pesa phone number</label>
+                <div class="relative mb-4">
+                    <i class="fas fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-primary" aria-hidden="true"></i>
+                    <input id="number" name="number" type="tel" inputmode="numeric" autocomplete="tel"
+                        placeholder="254712345678" pattern="2547[0-9]{8}" maxlength="12" required
+                        class="w-full rounded-lg border border-gray-300 py-3 pl-11 pr-4 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <label for="amount" class="mb-2 block text-left text-sm font-semibold text-gray-700">Amount (KES)</label>
+                <div class="relative mb-5">
+                    <i class="fas fa-coins absolute left-4 top-1/2 -translate-y-1/2 text-primary" aria-hidden="true"></i>
+                    <input id="amount" name="amount" type="number" min="1" step="1" placeholder="e.g. 200" required
+                        class="w-full rounded-lg border border-gray-300 py-3 pl-11 pr-4 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <button id="submitPayment" type="button"
+                    class="w-full rounded-full bg-primary px-8 py-3 font-semibold text-white transition hover:bg-secondary">
+                    Submit
+                </button>
+            </form>
+        </div>
+    </div>
 
-    <script>
-        $(document).ready(function() {
-            // Function to handle like/dislike click
-            $('.like-icon, .dislike-icon').click(function() {
-                var type = $(this).hasClass('like-icon') ? 'like' : 'dislike'; // Determine if it's a like or dislike
-                var postId = $(this).closest('.col-lg-4').find('p').data('post-id'); // Get the ID of the post
-                var key = postId + '-' + type; // Construct a unique key for this post and type
-    
-                // Check if the user has already liked/disliked this post
-                if (localStorage.getItem(key)) {
-                    // Remove the like/dislike from local storage
-                    localStorage.removeItem(key);
-                    
-                    // Decrement the like/dislike count
-                    var $countElement = $(this).siblings('.' + type + '-count');
-                    var count = parseInt($countElement.text());
-                    $countElement.text(count - 1);
-                    
-                    // Toggle the color of the like/dislike icon
-                    $(this).toggleClass('far');
-                    $(this).toggleClass('fas');
-                    
-                    return; // Exit the function
-                }
-    
-                // Increment the like/dislike count
-                var $countElement = $(this).siblings('.' + type + '-count');
-                var count = parseInt($countElement.text());
-                $countElement.text(count + 1);
-    
-                // Toggle the color of the like/dislike icon
-                $(this).toggleClass('far');
-                $(this).toggleClass('fas');
-    
-                // Save in local storage to prevent multiple likes/dislikes
-                localStorage.setItem(key, true);
-                
-                // Update like/dislike count in local storage
-                var countKey = postId + '-' + type + '-count';
-                localStorage.setItem(countKey, $countElement.text());
-            });
-    
-            // Function to load existing likes/dislikes from local storage
-            $('.like-icon, .dislike-icon').each(function() {
-                var postId = $(this).closest('.col-lg-4').find('p').data('post-id'); // Get the ID of the post
-                var likeCount = localStorage.getItem(postId + '-like-count');
-                var dislikeCount = localStorage.getItem(postId + '-dislike-count');
-    
-                if (likeCount) {
-                    $(this).siblings('.like-count').text(likeCount);
-                }
-    
-                if (dislikeCount) {
-                    $(this).siblings('.dislike-count').text(dislikeCount);
-                }
-            });
-        });
-    </script>
-    
-    
-    <i class="fa fa-2x fa-angle-down text-white scroll-to-bottom"></i>
-    <a href="#" class="btn btn-outline-dark px-0 back-to-top"><i class="fa fa-angle-double-up"></i></a>
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-    <script src="{% static 'lib/typed/typed.min.js' %}"></script>
-    <script src="{% static 'lib/easing/easing.min.js' %}"></script>
-    <script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
-    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
-    <script src="{% static 'lib/isotope/isotope.pkgd.min.js' %}"></script>
-    <script src="{% static 'lib/lightbox/js/lightbox.min.js' %}"></script>
-    <script src="{% static 'js/main.js' %}"></script>
+    <div id="waitingModal" class="portfolio-modal fixed inset-0 z-[70] hidden place-items-center bg-black/70 px-4 py-6">
+        <div class="max-h-[calc(100vh-3rem)] w-full max-w-md overflow-y-auto rounded-lg bg-white p-7 text-center shadow-xl">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-primary">
+                <i class="fa fa-spinner fa-spin text-3xl"></i>
+            </div>
+            <h3 class="mt-5 text-2xl font-bold">STK Push Sent</h3>
+            <p id="waitingMessage" class="mt-3 text-gray-600">Check your phone and complete the payment. This may take up to 60 seconds.</p>
+        </div>
+    </div>
+
+    <div id="successModal" class="portfolio-modal fixed inset-0 z-[70] hidden place-items-center bg-black/70 px-4 py-6">
+        <div class="max-h-[calc(100vh-3rem)] w-full max-w-md overflow-y-auto rounded-lg bg-white p-7 text-center shadow-xl">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-50 text-green-600">
+                <i class="fas fa-circle-check text-4xl"></i>
+            </div>
+            <h3 class="mt-5 text-2xl font-bold">Payment Successful</h3>
+            <p id="successMessage" class="mt-3 text-gray-600">Thank you for supporting my journey.</p>
+            <div class="mt-5 h-1 overflow-hidden rounded-full bg-green-100">
+                <div id="successProgressBar" class="h-full w-full bg-green-600"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="errorModal" class="portfolio-modal fixed inset-0 z-[70] hidden place-items-center bg-black/70 px-4 py-6">
+        <div class="max-h-[calc(100vh-3rem)] w-full max-w-md overflow-y-auto rounded-lg bg-white p-7 text-center shadow-xl">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-red-600">
+                <i class="fas fa-triangle-exclamation text-4xl"></i>
+            </div>
+            <h3 class="mt-5 text-2xl font-bold">Payment Failed</h3>
+            <p id="errorMessage" class="mt-3 text-gray-600">There was an error processing your payment.</p>
+            <div class="mt-5 h-1 overflow-hidden rounded-full bg-red-100">
+                <div id="errorProgressBar" class="h-full w-full bg-red-600"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reviewModal" class="portfolio-modal fixed inset-0 z-[60] hidden place-items-center bg-black/70 px-4 py-6">
+        <div class="relative max-h-[calc(100vh-3rem)] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-7 shadow-xl">
+            <button class="close absolute right-5 top-5 text-2xl text-gray-500 hover:text-gray-900"
+                type="button">&times;</button>
+            <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-primary">
+                <i class="fas fa-star text-3xl"></i>
+            </div>
+            <h3 class="mb-5 text-3xl font-bold text-primary">Leave a Review</h3>
+            <form method="post" action="{% url 'review' %}" enctype="multipart/form-data" class="space-y-4">
+                {% csrf_token %}
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <input type="text" name="name" placeholder="Name" required
+                        class="rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-primary">
+                    <input type="text" name="profession" placeholder="Profession" required
+                        class="rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-primary">
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <input type="file" name="image" required
+                        class="rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-primary">
+                    <input type="number" name="rating" placeholder="Rating 0-5" min="0" max="5" required
+                        class="rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-primary">
+                </div>
+                <textarea name="message" placeholder="Message" rows="5" required
+                    class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-primary"></textarea>
+                <button type="submit"
+                    class="rounded-full bg-primary px-8 py-3 font-semibold text-white transition hover:bg-secondary">
+                    Submit Review
+                </button>
+            </form>
+        </div>
+    </div>
+
+{% endblock content %}
+
+{% block scripts %}
     <script src="{% static 'js/payment.js' %}"></script>
-</body>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+            const mobileMenu = document.getElementById("mobileMenu");
+            const mobileMenuIcon = document.getElementById("mobileMenuIcon");
+            const mainNavbar = document.getElementById("mainNavbar");
+            const backToTopBtn = document.getElementById("backToTop");
 
-</html>
+            function closeMobileMenu() {
+                if (!mobileMenu || !mobileMenuBtn) return;
+                mobileMenu.classList.add("hidden");
+                mobileMenuBtn.setAttribute("aria-expanded", "false");
+                if (mobileMenuIcon) {
+                    mobileMenuIcon.classList.remove("fa-xmark");
+                    mobileMenuIcon.classList.add("fa-bars");
+                }
+            }
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener("click", function () {
+                    const isOpen = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+                    mobileMenu.classList.toggle("hidden", isOpen);
+                    mobileMenuBtn.setAttribute("aria-expanded", String(!isOpen));
+                    if (mobileMenuIcon) {
+                        mobileMenuIcon.classList.toggle("fa-bars", isOpen);
+                        mobileMenuIcon.classList.toggle("fa-xmark", !isOpen);
+                    }
+                });
+                mobileMenu.querySelectorAll("a, button").forEach(function (item) {
+                    item.addEventListener("click", closeMobileMenu);
+                });
+            }
+
+            function updateNavbar() {
+                if (!mainNavbar) return;
+                mainNavbar.classList.toggle("shadow-md", window.scrollY > 20);
+            }
+
+            function updateBackToTopButton() {
+                if (!backToTopBtn) return;
+                backToTopBtn.classList.toggle("hidden", window.scrollY <= 300);
+            }
+
+            window.addEventListener("scroll", updateNavbar, { passive: true });
+            window.addEventListener("scroll", updateBackToTopButton, { passive: true });
+            updateNavbar();
+            updateBackToTopButton();
+
+            if (backToTopBtn) {
+                backToTopBtn.addEventListener("click", function () {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                });
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+                anchor.addEventListener("click", function (event) {
+                    const href = anchor.getAttribute("href");
+                    if (!href || href === "#") return;
+                    let target;
+                    try {
+                        target = document.querySelector(href);
+                    } catch (error) {
+                        return;
+                    }
+                    if (!target) return;
+                    event.preventDefault();
+                    const navHeight = mainNavbar ? mainNavbar.offsetHeight : 0;
+                    const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+                    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+                    closeMobileMenu();
+                });
+            });
+
+            const animatedElements = document.querySelectorAll(".animate-fade-up");
+            function handleScrollAnimation() {
+                const triggerBottom = window.innerHeight * .85;
+                animatedElements.forEach(function (element) {
+                    if (element.getBoundingClientRect().top < triggerBottom) {
+                        element.classList.add("active");
+                    }
+                });
+            }
+            handleScrollAnimation();
+            window.addEventListener("scroll", handleScrollAnimation, { passive: true });
+
+            const counters = document.querySelectorAll(".counter");
+            const counted = new WeakSet();
+            function animateCounter(counter) {
+                if (counted.has(counter)) return;
+                const target = Number.parseInt(counter.dataset.target, 10);
+                if (!Number.isFinite(target)) return;
+                counted.add(counter);
+                const duration = 1600;
+                const start = performance.now();
+                function tick(now) {
+                    const progress = Math.min((now - start) / duration, 1);
+                    counter.textContent = Math.floor(target * (1 - Math.pow(1 - progress, 3)));
+                    if (progress < 1) requestAnimationFrame(tick);
+                    else counter.textContent = target;
+                }
+                requestAnimationFrame(tick);
+            }
+            if ("IntersectionObserver" in window) {
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            animateCounter(entry.target);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: .4 });
+                counters.forEach(function (counter) { observer.observe(counter); });
+            } else {
+                counters.forEach(animateCounter);
+            }
+
+            const openModal = function (modal) {
+                if (!modal) return;
+                modal.classList.remove("hidden");
+                modal.classList.add("grid");
+                document.body.style.overflow = "hidden";
+            };
+
+            const closeModal = function (modal) {
+                if (!modal) return;
+                modal.classList.add("hidden");
+                modal.classList.remove("grid");
+                document.body.style.overflow = "";
+            };
+
+            document.querySelectorAll("[data-modal]").forEach(function (button) {
+                button.addEventListener("click", function () {
+                    openModal(document.getElementById(button.dataset.modal));
+                });
+            });
+
+            document.querySelectorAll(".close").forEach(function (button) {
+                button.addEventListener("click", function () {
+                    closeModal(button.closest(".portfolio-modal"));
+                });
+            });
+
+            document.querySelectorAll(".portfolio-modal").forEach(function (modal) {
+                modal.addEventListener("click", function (event) {
+                    if (event.target === modal) closeModal(modal);
+                });
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key !== "Escape") return;
+                document.querySelectorAll(".portfolio-modal.grid").forEach(closeModal);
+            });
+
+            const filterButtons = document.querySelectorAll(".filter-btn");
+            const cards = document.querySelectorAll(".work-card[data-category]");
+            filterButtons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    const filter = button.dataset.filter;
+                    filterButtons.forEach(function (btn) {
+                        btn.classList.remove("bg-primary", "text-white");
+                        btn.classList.add("border", "border-primary", "text-primary");
+                    });
+                    button.classList.add("bg-primary", "text-white");
+                    button.classList.remove("border", "border-primary", "text-primary");
+                    cards.forEach(function (card) {
+                        card.classList.toggle("hidden", filter !== "all" && card.dataset.category !== filter);
+                    });
+                });
+            });
+        });
+    </script>
+{% endblock scripts %}

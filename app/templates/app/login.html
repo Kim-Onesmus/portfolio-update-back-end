@@ -1,79 +1,34 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
+{% extends "app/admin_base.html" %}
 
-<head>
-    <meta charset="utf-8">
-    <title>Onesmus Kimanzi</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Free HTML Templates" name="keywords">
-    <meta content="Free HTML Templates" name="description">
-    <meta name="google-adsense-account" content="ca-pub-9547945204247255">
+{% block title %}Admin sign in{% endblock %}
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet"> 
-
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-
-    <!-- Libraries Stylesheet -->
-    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
-    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
-
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="{% static 'css/style.css' %}" rel="stylesheet">
-    <!-- <link rel="stylesheet" href="{% static 'css/pop.css' %}"> -->
-</head>
-
-<body data-spy="scroll" data-target=".navbar" data-offset="51">
-    <br><br><br>
-    <div class="container-fluid py-5" id="contact">
-        <div class="container">
-            <div style="border-bottom: 2px solid dodgerblue;" class="position-relative d-flex align-items-center justify-content-center">
-                <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">Auth</h1>
-                <h1 class="position-absolute text-uppercase text-primary">LogIn</h1>
-            </div>
-            <br>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="contact-form text-center">
-                        <div id="success"></div>
-                        <form method="post" id="contactForm">
-                            {% csrf_token %}
-                            <div class="form-row">
-                                <div class="control-group col-sm-6">
-                                    <input type="text" class="form-control p-4" name="username" id="name" placeholder="Your UserName"
-                                        required="required" data-validation-required-message="Please enter your name" />
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                                <div class="control-group col-sm-6">
-                                    <input type="password" class="form-control p-4" name="password" id="email" placeholder="Your Password"
-                                        required="required" data-validation-required-message="Please enter your email" />
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                            </div>
-                            <div>
-                                <button class="btn btn-outline-primary" type="submit">LogIn</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-            <br><br>
-            <p style="border-bottom: 2px solid dodgerblue;"></p>
+{% block content %}
+<div class="mx-auto max-w-md">
+    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="px-6 pt-8 text-center sm:px-8">
+            <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
+                <i class="fa-solid fa-lock text-xl" aria-hidden="true"></i>
+            </span>
+            <p class="mt-5 text-sm font-semibold text-blue-700">Private access</p>
+            <h1 class="mt-1 text-2xl font-bold text-slate-950">Sign in to your portfolio</h1>
+            <p class="mt-2 text-sm text-slate-500">Manage projects, posts, images, reviews, and messages.</p>
         </div>
-    </div>
-
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-    <script src="{% static 'lib/typed/typed.min.js' %}"></script>
-    <script src="{% static 'lib/easing/easing.min.js' %}"></script>
-    <script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
-    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
-    <script src="{% static 'lib/isotope/isotope.pkgd.min.js' %}"></script>
-    <script src="{% static 'lib/lightbox/js/lightbox.min.js' %}"></script>
-    <script src="{% static 'js/main.js' %}"></script>
-</body>
-
-</html>
+        <form method="post" class="space-y-5 px-6 py-7 sm:px-8">
+            {% csrf_token %}
+            <div class="space-y-2">
+                <label for="username" class="block text-sm font-semibold text-slate-700">Username</label>
+                <input type="text" name="username" id="username" autocomplete="username" required
+                    class="block w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+            </div>
+            <div class="space-y-2">
+                <label for="password" class="block text-sm font-semibold text-slate-700">Password</label>
+                <input type="password" name="password" id="password" autocomplete="current-password" required
+                    class="block w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+            </div>
+            <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700">
+                Sign in <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
+            </button>
+        </form>
+    </section>
+</div>
+{% endblock %}

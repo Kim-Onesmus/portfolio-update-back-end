@@ -3,6 +3,7 @@ from . import views
 
 urlpatterns = [
     path('', views.Index, name='lipa_na_mpesa'),
+    path('portfolio-assistant/', views.PortfolioAssistant, name='portfolio_assistant'),
     path('review', views.ReviewForms, name='review'),
     
     path('buy_me_coffee/', views.BuyMeCoffee, name='buy_me_cofee'),
